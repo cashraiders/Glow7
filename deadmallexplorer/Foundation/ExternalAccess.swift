@@ -1,12 +1,6 @@
 import Network
 import SwiftUI
 
-enum LotGlyphJoin {
-    static func utf8(_ parts: [[UInt8]]) -> String {
-        String(bytes: parts.flatMap { $0 }, encoding: .utf8) ?? ""
-    }
-}
-
 final class ExternalAccess {
     private let monitor = NWPathMonitor()
 

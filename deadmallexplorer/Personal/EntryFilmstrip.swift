@@ -108,8 +108,14 @@ import PhotosUI
         saving = true
         defer { saving = false }
         do {
-            try await processor.commit(Array(staged.values))
-            archive.store(record)
+            let additions = Array(staged.values)
+            try await processor.commit(additions)
+            guard archive.store(record) else {
+                // The original files belong to the previous record. Only remove the
+                // freshly generated UUIDs, retaining their in-memory bytes for retry.
+                LotMedia.discard(Set(additions.map(\.file)))
+                throw CocoaError(.fileWriteUnknown)
+            }
             let removed = missing(from: record)
             if !removed.isEmpty { notebook.forgetPhotos(removed) }
             return record
@@ -151,7 +157,7 @@ struct EntryFilmstrip: View {
     }
 
     private func title() -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Gap.s6) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Photos").font(Datum.heading)
                 Spacer()
@@ -160,14 +166,14 @@ struct EntryFilmstrip: View {
             Text(intake.draft.negatives.isEmpty
                 ? "Optional. Add two views to compare them."
                  : "The first photo is the cover. Select any view to set its year and caption.")
-                .font(.footnote).foregroundStyle(Ink.muted)
+                .font(ArchiveType.detail).foregroundStyle(Ink.muted)
         }
     }
 
     private func strip() -> some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal) {
-                HStack(spacing: 10) {
+                HStack(spacing: Gap.s10) {
                     ForEach(Array(intake.draft.negatives.enumerated()), id: \.element.id) { index, item in
                         preview(item, index: index).id(item.id)
                     }
@@ -187,15 +193,15 @@ struct EntryFilmstrip: View {
         } label: {
             thumbnail(item.id)
                 .frame(width: 105, height: 85)
-                .clipShape(.rect(cornerRadius: 13))
+                .clipShape(.rect(cornerRadius: Corner.r13))
                 .overlay(alignment: .topLeading) {
                     if index == 0 { marker("star.fill", Ink.orange) }
                 }
                 .overlay(alignment: .bottomTrailing) {
                     if item.issue() != nil { marker("exclamationmark.triangle.fill", Ink.sun) }
                 }
-                .padding(3)
-                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(active ? Ink.orange : Ink.clear, lineWidth: 2))
+                .padding(Gap.s3)
+                .overlay(RoundedRectangle(cornerRadius: Corner.r16).strokeBorder(active ? Ink.orange : Ink.clear, lineWidth: 2))
         }.buttonStyle(LotPress())
             .accessibilityLabel("Photo \(index + 1)" + (index == 0 ? ", cover" : ""))
             .accessibilityValue(item.issue() ?? "\(item.caption) \(item.year)")
@@ -211,8 +217,8 @@ struct EntryFilmstrip: View {
     }
 
     private func marker(_ icon: String, _ tint: Color) -> some View {
-        Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundStyle(tint)
-            .frame(width: 25, height: 25).background(Ink.shade.opacity(0.8), in: Circle()).padding(6)
+        Image(systemName: icon).font(ArchiveType.smallIcon).foregroundStyle(tint)
+            .frame(width: 25, height: 25).background(Ink.shade.opacity(0.8), in: Circle()).padding(Gap.s6)
     }
 
     private func photoBinding(_ item: EntryNegative) -> Binding<EntryNegative> {
@@ -227,7 +233,7 @@ struct EntryFilmstrip: View {
 
     private func captionEditor(_ index: Int) -> some View {
         let item = photoBinding(intake.draft.negatives[index])
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Datum.gutter) {
             HStack(alignment: .center) {
                 Text("Photo \(index + 1)").eyebrow(tint: Ink.orange)
                 Spacer()
@@ -240,7 +246,7 @@ struct EntryFilmstrip: View {
             EntryText(label: "Caption", hint: "What changed in this view?", text: item.caption, optional: true, rows: 2)
             EntryCreditFields(item: item)
         }
-        .padding(14).plate().id("caption-\(item.wrappedValue.id)")
+        .padding(Gap.s14).plate().id("caption-\(item.wrappedValue.id)")
     }
 
     private func actions(_ index: Int) -> some View {
@@ -264,8 +270,8 @@ struct EntryFilmstrip: View {
             }
         } label: {
             Label("Options", systemImage: "ellipsis.circle")
-                .labelStyle(.iconOnly).font(.title2).foregroundStyle(Ink.orange)
-                .frame(width: 44, height: 44)
+                .labelStyle(.iconOnly).font(ArchiveType.heading).foregroundStyle(Ink.orange)
+                .frame(width: Datum.minimumTarget, height: Datum.minimumTarget)
         }.accessibilityLabel("Photo options")
     }
 
@@ -277,18 +283,18 @@ struct EntryFilmstrip: View {
         PhotosPicker(selection: $choices, maxSelectionCount: intake.available(),
                      selectionBehavior: .ordered, matching: .images, preferredItemEncoding: .current) {
             Label(intake.draft.negatives.isEmpty ? "Add photos" : "Add more photos", systemImage: "photo.badge.plus")
-                .font(.headline).foregroundStyle(Ink.orange)
-                .frame(maxWidth: .infinity, minHeight: 52).plate(Ink.raised.opacity(0.6), radius: 15)
+                .font(ArchiveType.headline).foregroundStyle(Ink.orange)
+                .frame(maxWidth: .infinity, minHeight: Datum.buttonHeight).plate(Ink.raised.opacity(0.6), radius: Datum.primaryRadius)
         }
         .buttonStyle(LotPress())
     }
 
     private func loading() -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Datum.gutter) {
             ProgressView(value: Double(intake.progress), total: Double(max(1, choices.count))) {
-                Text("Preparing photos").font(.footnote)
+                Text("Preparing photos").font(ArchiveType.detail)
             }
-            Button("Stop", action: intake.stop).frame(minHeight: 44)
+            Button("Stop", action: intake.stop).frame(minHeight: Datum.minimumTarget)
         }
     }
 }
@@ -303,16 +309,16 @@ private struct EntryCreditFields: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Gap.s6) {
             DisclosureGroup(isExpanded: $showCredit) {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Datum.gutter) {
                     EntryText(label: "Credit", hint: "Photographer or collection", text: $item.credit, optional: true)
                     EntryText(label: "Photo source", hint: "https://", text: $item.reference, optional: true, keyboard: .URL)
                 }
             } label: {
                 Label("Photo credit", systemImage: "person.text.rectangle")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
+                    .font(ArchiveType.control)
+                    .frame(minHeight: Datum.minimumTarget)
             }
             if let issue = item.creditIssue() { EntryWarning(text: issue) }
         }

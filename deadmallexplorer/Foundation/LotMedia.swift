@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 nonisolated enum LotMedia {
     static func folder() -> URL {
-        URL.applicationSupportDirectory.appending(path: "Afterlot", directoryHint: .isDirectory)
+        URL.applicationSupportDirectory.appending(path: LotDefaults.testing ? "AfterlotTests" : "Afterlot", directoryHint: .isDirectory)
     }
     static func localFile(_ file: String) -> URL { folder().appendingPathComponent(file) }
 
@@ -177,7 +177,7 @@ struct LotSilhouette: View {
         ZStack {
             Ink.raised
             SurveyGrid(step: 18).foregroundStyle(Ink.blue.opacity(0.22))
-            Image(systemName: "building.2.crop.circle").font(.largeTitle).foregroundStyle(Ink.muted)
+            Image(systemName: "building.2.crop.circle").font(ArchiveType.display).foregroundStyle(Ink.muted)
         }
     }
 }

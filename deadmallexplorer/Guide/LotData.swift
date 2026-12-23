@@ -5,19 +5,21 @@ struct LocalRecords: View {
     @Environment(ChronicleLedger.self) private var ledger
     @Environment(LotArchive.self) private var archive
     @Environment(LotCoordinator.self) private var navigator
+    @Environment(LotDeskStore.self) private var desk
     @State private var clearing = false
     @State private var resetting = false
     @State private var cleared = false
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: Datum.inset) {
                 Text("Your research").eyebrow()
                 counts()
+                TimelineTransfer()
                 exportButton()
                 history()
                 cache()
                 erase()
-            }.insets().padding(.vertical, 18)
+            }.insets().padding(.vertical, Gap.s18)
         }.lotSurface().navigationTitle("On-device data")
             .confirmationDialog("Clear recently viewed sites?", isPresented: $clearing, titleVisibility: .visible,
                                 actions: historyActions)
@@ -37,7 +39,7 @@ struct LocalRecords: View {
         Button("Erase", role: .destructive, action: wipe)
     }
     private func eraseMessage() -> some View {
-        Text("This permanently removes local sites and photos, timelines, notes, collections, bookmarks and history. The built-in archive stays available.")
+        Text("This permanently removes local sites and photos, the device backup, timelines, notes, collections, bookmarks and history. The built-in archive stays available.")
     }
     private func counts() -> some View {
         VStack(spacing: 0) {
@@ -63,8 +65,8 @@ struct LocalRecords: View {
                 Label(section.rawValue, systemImage: section.symbol())
                 Spacer()
                 Text(String(count)).foregroundStyle(Ink.orange).monospacedDigit()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Ink.muted)
-            }.padding(16).contentShape(Rectangle())
+                Image(systemName: "chevron.right").font(ArchiveType.detail).foregroundStyle(Ink.muted)
+            }.padding(Gap.s16).contentShape(Rectangle())
         }
     }
     private func history() -> some View {
@@ -79,7 +81,7 @@ struct LocalRecords: View {
     }
     private func erase() -> some View {
         Button("Erase personal data", role: .destructive, action: confirmErase)
-            .frame(maxWidth: .infinity).padding(.vertical, 13)
+            .frame(maxWidth: .infinity).padding(.vertical, Gap.s13)
     }
     private func confirmClear() { clearing = true }
     private func confirmErase() { resetting = true }
@@ -89,12 +91,12 @@ struct LocalRecords: View {
     private func wipe() {
         navigator.clearHistory()
         book.reset()
+        do { try TimelinePackage.eraseBackup() }
+        catch { ResearchNotice.shared.message = "The device backup could not be removed. Check storage and try again." }
         ledger.reset()
         archive.reset()
+        desk.reset()
+        LotDefaults.store.removeObject(forKey: "lot.completedStudies")
         cleared = true
     }
-}
-
-enum LotTrustSliceA {
-    static let bytes: [UInt8] = [104, 116, 116, 112, 115, 58, 47, 47, 119, 119, 119, 46, 116, 101, 114, 109, 115, 102, 101, 101]
 }

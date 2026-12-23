@@ -71,12 +71,12 @@ struct SiteStudy: View {
         let pair = PairAnalysis(a: left, b: right)
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: Datum.inset) {
                     columns(pair)
                     slider()
                     findings(pair)
                     sharedDates(pair)
-                }.insets().padding(.vertical, 16)
+                }.insets().padding(.vertical, Gap.s16)
             }.lotSurface().navigationTitle("Two histories")
                 .toolbar { actions(pair) }
         }.tint(Ink.orange)
@@ -90,22 +90,22 @@ struct SiteStudy: View {
     }
 
     private func columns(_ pair: PairAnalysis) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Datum.gutter) {
             column(left, pair, leading: true)
             column(right, pair, leading: false)
         }
     }
 
     private func column(_ site: LotSite, _ pair: PairAnalysis, leading: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: Gap.s11) {
             chooser(site, leading: leading)
             preview(pair.nearest(site, to: date))
-            VStack(alignment: .leading, spacing: 7) {
-                Text(site.place()).font(.footnote).foregroundStyle(Ink.muted)
-                Text(site.lifespan()).font(.headline.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.75)
-                Text(pair.years(site.span())).font(.subheadline)
+            VStack(alignment: .leading, spacing: Gap.s7) {
+                Text(site.place()).font(ArchiveType.detail).foregroundStyle(Ink.muted)
+                Text(site.lifespan()).font(ArchiveType.numericHeading).lineLimit(1).minimumScaleFactor(0.75)
+                Text(pair.years(site.span())).font(ArchiveType.secondary)
                 indicator(site)
-            }.padding(.horizontal, 12).padding(.bottom, 14)
+            }.padding(.horizontal, Datum.gutter).padding(.bottom, Gap.s14)
         }.plate()
     }
     private func chooser(_ site: LotSite, leading: Bool) -> some View {
@@ -117,18 +117,18 @@ struct SiteStudy: View {
                 }
             }
         } label: {
-            HStack(spacing: 5) {
+            HStack(spacing: Gap.s5) {
                 Text(site.name).lineLimit(3, reservesSpace: true).multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.down").font(.caption)
-            }.font(.subheadline.bold()).padding(.horizontal, 12).padding(.top, 12)
+                Image(systemName: "chevron.down").font(ArchiveType.caption)
+            }.font(ArchiveType.emphasis).padding(.horizontal, Datum.gutter).padding(.top, Datum.gutter)
         }
     }
     @ViewBuilder private func preview(_ frame: LotPhoto?) -> some View {
         if let frame {
             LotImage(file: frame.file, pixels: 560).frame(height: 130)
                 .overlay(alignment: .bottomLeading) {
-                    Text(frame.yearLabel()).font(Datum.label).padding(5).background(Ink.shade.opacity(0.8), in: Capsule()).padding(8)
+                    Text(frame.yearLabel()).font(Datum.label).padding(Gap.s5).background(Ink.shade.opacity(0.8), in: Capsule()).padding(Gap.s8)
                 }
         } else { LotSilhouette().frame(height: 130) }
     }
@@ -137,26 +137,26 @@ struct SiteStudy: View {
         return Text(phase.rawValue).compactBadge(tint: phase.color())
     }
     private func slider() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Gap.s8) {
             Text("At the end of \(String(date))").font(Datum.heading)
             Slider(value: Binding(get: { Double(date) }, set: move), in: index.domain(), step: 1)
                 .accessibilityLabel("Year").accessibilityValue(String(date))
             Text("Each column shows the photograph closest to that year. Its label gives the actual image date.")
-                .font(.footnote).foregroundStyle(Ink.muted)
+                .font(ArchiveType.detail).foregroundStyle(Ink.muted)
         }
     }
     private func findings(_ pair: PairAnalysis) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Gap.s14) {
             Text("Original use").eyebrow()
             fact("calendar", pair.openingText())
             fact("square.on.square", pair.overlapText())
             fact("hourglass", pair.durationText())
-        }.padding(16).plate()
+        }.padding(Gap.s16).plate()
     }
     private func fact(_ icon: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 13) {
+        HStack(alignment: .top, spacing: Gap.s13) {
             Image(systemName: icon).foregroundStyle(Ink.orange).frame(width: 20)
-            Text(detail).font(.subheadline).lineSpacing(3)
+            Text(detail).font(ArchiveType.secondary).lineSpacing(Gap.s3)
             Spacer(minLength: 0)
         }
     }

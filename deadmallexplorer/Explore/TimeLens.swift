@@ -100,32 +100,32 @@ private struct YearBrowser: View {
     var body: some View {
         let groups = index.groups(at: year)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 19) {
+            LazyVStack(alignment: .leading, spacing: Gap.s19) {
                 clock(index)
                 explanation()
                 moments(index.at(year))
                 breakdown(groups)
                 if index.sites.count > 1 { compareButton() }
-            }.insets().padding(.vertical, 16)
+            }.insets().padding(.vertical, Gap.s16)
         }.lotSurface().navigationTitle("Explore by year")
             .toolbar { ShareLink(item: index.text(year, groups: groups)) }
             .sheet(isPresented: $comparing) { SiteStudy(index: index, year: year) }
     }
 
     private func clock(_ index: YearIndex) -> some View {
-        VStack(spacing: 17) {
+        VStack(spacing: Gap.s17) {
             yearHeader(index)
             graph(index)
             yearControl(index)
             landmark(index)
-        }.padding(16).plate()
+        }.padding(Gap.s16).plate()
     }
 
     private func yearHeader(_ index: YearIndex) -> some View {
         HStack {
             step(index.prior(to: year), title: "Previous event", symbol: "chevron.left")
             Spacer()
-            Text(String(year)).font(.system(size: 44, weight: .bold, design: .monospaced))
+            Text(String(year)).font(ArchiveType.clockYear)
                 .foregroundStyle(Ink.orange).contentTransition(.numericText())
             Spacer()
             step(index.next(after: year), title: "Next event", symbol: "chevron.right")
@@ -142,7 +142,7 @@ private struct YearBrowser: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 SurveyGrid(step: 18).foregroundStyle(Ink.rule.opacity(0.5))
-                VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: Gap.s5) {
                     ForEach(index.sites.prefix(18)) { site in
                         bar(site, index: index, width: geo.size.width)
                     }
@@ -191,12 +191,12 @@ private struct YearBrowser: View {
                     }
                 }
             }
-        } label: { Label("Jump to an event year", systemImage: "calendar").font(.subheadline.bold()).foregroundStyle(Ink.orange) }
+        } label: { Label("Jump to an event year", systemImage: "calendar").font(ArchiveType.emphasis).foregroundStyle(Ink.orange) }
     }
 
     private func explanation() -> some View {
         Text("Each bar spans a site’s original use. The line marks the end of \(String(year)). A site may later reopen for a different use.")
-            .font(.subheadline).foregroundStyle(Ink.muted).lineSpacing(3)
+            .font(ArchiveType.secondary).foregroundStyle(Ink.muted).lineSpacing(Gap.s3)
     }
 
     @ViewBuilder private func moments(_ events: [LensMoment]) -> some View {
@@ -207,39 +207,39 @@ private struct YearBrowser: View {
     }
 
     private func eventRow(_ moment: LensMoment) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Gap.s10) {
             Button { navigator.open(moment.site) } label: {
-                Label(moment.site.name, systemImage: moment.site.siteIcon()).font(.subheadline.weight(.semibold))
+                Label(moment.site.name, systemImage: moment.site.siteIcon()).font(ArchiveType.control)
             }
-            Text(moment.event.title).font(.headline)
-            Text(moment.event.detail).lineSpacing(3).font(.subheadline).foregroundStyle(Ink.muted)
+            Text(moment.event.title).font(ArchiveType.headline)
+            Text(moment.event.detail).lineSpacing(Gap.s3).font(ArchiveType.secondary).foregroundStyle(Ink.muted)
             Button { navigator.build(moment.site, event: moment.event) } label: {
-                Label("Add to timeline", systemImage: "plus").font(.subheadline.weight(.semibold))
+                Label("Add to timeline", systemImage: "plus").font(ArchiveType.control)
             }
-        }.frame(maxWidth: .infinity, alignment: .leading).padding(16).plate()
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(Gap.s16).plate()
     }
 
     private func breakdown(_ groups: [TimePhase: [LotSite]]) -> some View {
-        LazyVStack(spacing: 12) {
-            HStack(spacing: 7) {
+        LazyVStack(spacing: Datum.gutter) {
+            HStack(spacing: Gap.s7) {
                 ForEach(TimePhase.allCases) { group in
                     category(group, count: groups[group]?.count ?? 0)
                 }
             }
             let items = groups[phase] ?? []
-            if items.isEmpty { Text("No matching sites this year.").font(.subheadline).foregroundStyle(Ink.muted).padding() }
+            if items.isEmpty { Text("No matching sites this year.").font(ArchiveType.secondary).foregroundStyle(Ink.muted).padding() }
             ForEach(items) { site in record(site) }
         }
     }
 
     private func category(_ group: TimePhase, count: Int) -> some View {
         Button { phase = group } label: {
-            VStack(spacing: 4) {
-                Text(String(count)).font(.title2.bold())
-                Text(group.rawValue).font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
-            }.frame(maxWidth: .infinity).padding(.vertical, 12)
+            VStack(spacing: Gap.s4) {
+                Text(String(count)).font(Datum.heading)
+                Text(group.rawValue).font(ArchiveType.annotation).lineLimit(1).minimumScaleFactor(0.7)
+            }.frame(maxWidth: .infinity).padding(.vertical, Datum.gutter)
                 .foregroundStyle(phase == group ? Ink.night : group.color())
-                .plate(phase == group ? group.color() : Ink.panel, radius: 12)
+                .plate(phase == group ? group.color() : Ink.panel, radius: Corner.r12)
         }.buttonStyle(LotPress()).accessibilityAddTraits(phase == group ? .isSelected : [])
     }
 

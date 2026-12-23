@@ -15,6 +15,8 @@ enum LotTab: String, Hashable, CaseIterable {
 enum LotRoute: Hashable {
     case record(String)
     case plans(String)
+    case plant(PlantPart?)
+    case studyPlan(Int?)
     case gallery(String)
     case index(String)
     case notes(String)

@@ -94,12 +94,13 @@ struct LotLibrary: View {
     var body: some View {
         @Bindable var model = model
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: Datum.inset) {
                 heading().insets()
+                DeskDigestCard().insets()
                 tabs()
                 if model.searching { LotSearch(query: $model.query, hint: "Search \(page.rawValue.lowercased())", focus: true).insets() }
                 contents().insets()
-            }.padding(.top, 12).padding(.bottom, 30)
+            }.padding(.top, Datum.gutter).padding(.bottom, Gap.s30)
         }.lotSurface().toolbar(.hidden, for: .navigationBar)
             .scrollDismissesKeyboard(.immediately)
             .onChange(of: page) { _, _ in model.clear() }
@@ -109,8 +110,8 @@ struct LotLibrary: View {
     }
 
     private func heading() -> some View {
-        HStack(spacing: 10) {
-            Text("Library").font(Datum.title).tracking(-0.9)
+        HStack(spacing: Gap.s10) {
+            Text("Library").font(Datum.title).tracking(LetterSpacing.title)
             Spacer()
             RoundKey(title: model.searching ? "Close search" : "Search library",
                      icon: model.searching ? "xmark" : "magnifyingglass", action: model.toggleSearch)
@@ -118,7 +119,7 @@ struct LotLibrary: View {
                 Button("New collection", systemImage: "folder.badge.plus", action: createFolder)
                 Button("New site", systemImage: "building.2", action: addSite)
             } label: {
-                Image(systemName: "plus").font(.headline).frame(width: 44, height: 44)
+                Image(systemName: "plus").font(ArchiveType.headline).frame(width: Datum.minimumTarget, height: Datum.minimumTarget)
                     .background(Ink.raised, in: Circle()).foregroundStyle(Ink.orange)
             }.accessibilityLabel("Add to library")
         }
@@ -127,7 +128,7 @@ struct LotLibrary: View {
     private func tabs() -> some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal) {
-                HStack(spacing: 9) {
+                HStack(spacing: Gap.s9) {
                     ForEach(LibraryPage.allCases) { section in
                         Button { change(section) } label: {
                             LotChip(title: section.rawValue, icon: section.symbol(), selected: section == page)
@@ -150,7 +151,7 @@ struct LotLibrary: View {
     @ViewBuilder private func records(_ records: [LotSite]) -> some View {
         if records.isEmpty { empty() }
         else {
-            if page == .history { Button("Clear recent sites", action: model.confirmClear).font(.subheadline) }
+            if page == .history { Button("Clear recent sites", action: model.confirmClear).font(ArchiveType.secondary) }
             SiteShelf(sites: records)
         }
     }
@@ -158,7 +159,7 @@ struct LotLibrary: View {
     @ViewBuilder private func collections(_ folders: [LotFolder]) -> some View {
         if folders.isEmpty { empty() }
         else {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: Datum.gutter) {
                 ForEach(folders) { item in
                     Button { navigator.openFolder(item) } label: {
                         FolderCover(folder: item)
@@ -173,7 +174,7 @@ struct LotLibrary: View {
     @ViewBuilder private func notebook(_ notes: [LotMemo]) -> some View {
         if notes.isEmpty { empty() }
         else {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: Datum.gutter) {
                 ForEach(notes) { note in
                     if let site = archive.site(note.siteID) { MemoCard(note: note, site: site, showSite: true) }
                 }
@@ -184,12 +185,12 @@ struct LotLibrary: View {
     @ViewBuilder private func contactSheet(_ shots: [SavedFrame]) -> some View {
         if shots.isEmpty { empty() }
         else {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 146), spacing: 12)], spacing: 14) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 146), spacing: Datum.gutter)], spacing: Gap.s14) {
                 ForEach(shots) { shot in
-                    VStack(alignment: .leading, spacing: 7) {
+                    VStack(alignment: .leading, spacing: Gap.s7) {
                         FrameTile(site: shot.site, photo: shot.photo, layer: shot.layer)
                         Button { navigator.open(shot.site) } label: {
-                            Text(shot.site.name).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                            Text(shot.site.name).font(ArchiveType.secondaryMedium).multilineTextAlignment(.leading)
                         }
                     }
                 }
@@ -198,32 +199,32 @@ struct LotLibrary: View {
     }
 
     private func empty() -> some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Gap.s16) {
             if model.query.trimmed().isEmpty {
                 illustration()
-                Text(page.rawValue).font(.title2.bold())
-                Text(explanation()).foregroundStyle(Ink.muted).lineSpacing(4).multilineTextAlignment(.center)
-                emptyAction().buttonStyle(LotPrimaryStyle()).padding(.top, 7)
+                Text(page.rawValue).font(Datum.heading)
+                Text(explanation()).foregroundStyle(Ink.muted).lineSpacing(Gap.s4).multilineTextAlignment(.center)
+                emptyAction().buttonStyle(LotPrimaryStyle()).padding(.top, Gap.s7)
             } else {
                 LotHint(icon: "magnifyingglass", headline: "No matches", detail: "Try a shorter search.")
                 Button("Clear search", action: model.clear)
             }
-        }.frame(maxWidth: .infinity).padding(.horizontal, 18).padding(.top, 34)
+        }.frame(maxWidth: .infinity).padding(.horizontal, Gap.s18).padding(.top, Gap.s34)
     }
 
     private func illustration() -> some View {
         ZStack {
             printView("packard-2009.jpg", angle: -14, x: -40)
             printView("kings-2015.jpg", angle: 12, x: 40)
-            Image(systemName: page.symbol()).font(.title3.bold()).foregroundStyle(Ink.night)
-                .frame(width: 52, height: 52).background(Ink.orange, in: Circle())
+            Image(systemName: page.symbol()).font(ArchiveType.panelTitle).foregroundStyle(Ink.night)
+                .frame(width: Datum.buttonHeight, height: Datum.buttonHeight).background(Ink.orange, in: Circle())
                 .overlay(Circle().strokeBorder(Ink.night, lineWidth: 3)).offset(y: 46)
         }.frame(height: 166).accessibilityHidden(true)
     }
     private func printView(_ file: String, angle: Double, x: CGFloat) -> some View {
         LotImage(file: file, pixels: 420).frame(width: 116, height: 106)
-            .clipShape(.rect(cornerRadius: 8)).padding(5).padding(.bottom, 10)
-            .plate(Ink.text, radius: 11).shadow(color: Ink.shade.opacity(0.55), radius: 8)
+            .clipShape(.rect(cornerRadius: Corner.r8)).padding(Gap.s5).padding(.bottom, Gap.s10)
+            .plate(Ink.text, radius: Corner.r11).shadow(color: Datum.paperShadow, radius: Datum.softShadowRadius)
             .rotationEffect(.degrees(angle)).offset(x: x)
     }
     private func explanation() -> String {

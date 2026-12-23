@@ -129,7 +129,7 @@ struct ChronicleWriter: View {
     }
 
     private func destinationPicker() -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: Gap.s9) {
             Text("Save to").eyebrow()
             Menu {
                 Button { chooseDestination(nil) } label: { Label("New timeline", systemImage: "plus") }
@@ -144,19 +144,19 @@ struct ChronicleWriter: View {
             } label: {
                 GuideLine(icon: destinationID == nil ? "plus" : "calendar",
                           title: destination()?.title ?? "New timeline",
-                          symbol: "chevron.up.chevron.down").plate(radius: 14)
+                          symbol: "chevron.up.chevron.down").plate(radius: Corner.r14)
             }
         }
     }
 
     @ViewBuilder private func eventSource() -> some View {
         if !fromRecord && !archive.sites.isEmpty {
-            VStack(alignment: .leading, spacing: 9) {
+            VStack(alignment: .leading, spacing: Gap.s9) {
                 Text("Copy site events · optional").eyebrow()
                 ChronicleSiteMenu(selection: siteID, choose: changeSite)
                 if siteID == nil {
                     Text("Add your own events after creating this timeline.")
-                        .font(.footnote).foregroundStyle(Ink.muted)
+                        .font(ArchiveType.detail).foregroundStyle(Ink.muted)
                 }
             }
         }
@@ -164,7 +164,7 @@ struct ChronicleWriter: View {
             if fromRecord { ChronicleSiteLine(site: site, action: "") }
             if options(at: site).isEmpty {
                 Text("This site has no dated records. Add your own events after creating a timeline.")
-                    .font(.footnote).foregroundStyle(Ink.muted)
+                    .font(ArchiveType.detail).foregroundStyle(Ink.muted)
             } else {
                 ChronicleChecklist(site: site, events: options(at: site), book: destination(), chosen: $chosen)
             }
@@ -223,7 +223,7 @@ struct ChroniclePullSheet: View {
 
     @ViewBuilder private func siteSelection(_ site: LotSite) -> some View {
         Button { choose(nil) } label: {
-            Label("Change site", systemImage: "chevron.left").font(.headline)
+            Label("Change site", systemImage: "chevron.left").font(ArchiveType.headline)
         }
         ChronicleSiteLine(site: site, action: "")
         ChronicleChecklist(site: site, events: site.events, book: volume, chosen: $chosen)
@@ -238,14 +238,14 @@ private struct ChronicleChecklist: View {
 
     var body: some View {
         let available = book?.missing(events, at: site) ?? events
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Gap.s10) {
             if available.isEmpty {
                 Label("Already in this timeline", systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ink.mint)
+                    .font(ArchiveType.control).foregroundStyle(Ink.mint)
             } else {
                 selectionControls(available)
                 if available.count != events.count {
-                    Text("Events already copied are hidden.").font(.footnote).foregroundStyle(Ink.muted)
+                    Text("Events already copied are hidden.").font(ArchiveType.detail).foregroundStyle(Ink.muted)
                 }
                 ForEach(available.indices, id: \.self) { row(available[$0]) }
             }
@@ -259,7 +259,7 @@ private struct ChronicleChecklist: View {
             Spacer()
             if available.count > 1 {
                 Button(all ? "Clear" : "Select all") { chosen = all ? [] : Set(available) }
-                    .font(.subheadline.weight(.semibold)).frame(minHeight: 40)
+                    .font(ArchiveType.control).frame(minHeight: Datum.minimumTarget)
             }
         }
     }
@@ -267,23 +267,23 @@ private struct ChronicleChecklist: View {
     private func row(_ event: LotEvent) -> some View {
         let included = chosen.contains(event)
         return Button { toggle(event) } label: {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(alignment: .top, spacing: Datum.gutter) {
                 Image(systemName: included ? "checkmark.circle.fill" : "circle")
-                    .font(.title3).foregroundStyle(included ? Ink.orange : Ink.muted)
-                VStack(alignment: .leading, spacing: 5) {
+                    .font(ArchiveType.section).foregroundStyle(included ? Ink.orange : Ink.muted)
+                VStack(alignment: .leading, spacing: Gap.s5) {
                     Text(String(event.year)).eyebrow(tint: Ink.orange)
-                    Text(event.title).font(.headline).foregroundStyle(Ink.text)
+                    Text(event.title).font(ArchiveType.headline).foregroundStyle(Ink.text)
                     if site.chronicleImage(for: event.year) != nil {
                         Label("Includes a dated image", systemImage: "photo")
-                            .font(.footnote).foregroundStyle(Ink.mint)
+                            .font(ArchiveType.detail).foregroundStyle(Ink.mint)
                     }
                     if !event.detail.isEmpty {
-                        Text(event.detail).font(.footnote).foregroundStyle(Ink.muted)
+                        Text(event.detail).font(ArchiveType.detail).foregroundStyle(Ink.muted)
                     }
                 }
                 Spacer(minLength: 0)
             }
-            .padding(14).plate().contentShape(Rectangle()).multilineTextAlignment(.leading)
+            .padding(Gap.s14).plate().contentShape(Rectangle()).multilineTextAlignment(.leading)
         }
         .buttonStyle(LotPress()).accessibilityAddTraits(included ? .isSelected : [])
     }

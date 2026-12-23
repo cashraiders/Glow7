@@ -1,0 +1,778 @@
+[
+  {
+    "id": "central",
+    "name": "Michigan Central Station",
+    "city": "Detroit",
+    "state": "MI",
+    "kind": "Other",
+    "status": "Repurposed",
+    "latitude": 42.3288028,
+    "longitude": -83.0777306,
+    "opened": 1913,
+    "closed": 1988,
+    "story": "Look up at the arches in the empty waiting room. The same curve appears above the crowds in the restored hall. For decades, travelers passed through this room on their way to the trains. Today, the hall opens onto a campus of offices and public spaces.",
+    "sources": [
+      "https://michigancentral.com/michigan-central-station-begins-next-chapter/",
+      "https://en.wikipedia.org/wiki/Michigan_Central_Station"
+    ],
+    "events": [
+      {
+        "year": 1913,
+        "title": "An early arrival",
+        "detail": "A fire at the old downtown depot sent passengers to the unfinished station in December."
+      },
+      {
+        "year": 1914,
+        "title": "A map of the concourse",
+        "detail": "Railway Age Gazette published a street-level plan just days after the formal dedication."
+      },
+      {
+        "year": 1988,
+        "title": "The last departure",
+        "detail": "Amtrak moved its service in January, leaving the station without passenger trains."
+      },
+      {
+        "year": 2009,
+        "title": "The empty hall",
+        "detail": "Rick Harris photographed the waiting room from above. Light from the arched windows falls on a bare floor."
+      },
+      {
+        "year": 2018,
+        "title": "Ford takes ownership",
+        "detail": "Ford bought the station and began restoring it for a new campus in Corktown."
+      },
+      {
+        "year": 2024,
+        "title": "Doors open again",
+        "detail": "A June celebration brought the public back into the restored station after 36 years."
+      }
+    ],
+    "photos": [
+      {
+        "file": "central-2009.jpg",
+        "year": 2009,
+        "caption": "Waiting room during the vacancy",
+        "author": "Rick Harris",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Michigan_Central_Train_Station_Interior_-_26_June_2009.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "central-1980.jpg",
+        "year": 1980,
+        "caption": "Inside the working passenger station",
+        "author": "Hikki Nagasaki",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Michigan_Central_Station,_August_1980.jpg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      },
+      {
+        "file": "central-2010.jpg",
+        "year": 2010,
+        "caption": "The tower from Roosevelt Park",
+        "author": "Albert duce",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Michigan_Central_Train_Station_Exterior_2010.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "central-2026.jpg",
+        "year": 2026,
+        "caption": "The restored street frontage",
+        "author": "WMrapids",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Michigan_Central_Station_2026.jpg",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "file": "central-2025.jpg",
+        "year": 2025,
+        "caption": "Visitors under the restored vaults",
+        "author": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Detroit_December_2025_08_(Michigan_Central_Station_interior).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
+    "drawing": {
+      "file": "central-1914.jpg",
+      "year": 1914,
+      "caption": "Street level, published January 9, 1914",
+      "author": "Railway Age Gazette",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Michigan_Central_Station_Detroit_floor_plan.jpg",
+      "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+    }
+  },
+  {
+    "id": "randall",
+    "name": "Randall Park Mall",
+    "city": "North Randall",
+    "state": "OH",
+    "kind": "Mall",
+    "status": "Demolished",
+    "latitude": 41.431691,
+    "longitude": -81.531086,
+    "opened": 1976,
+    "closed": 2009,
+    "story": "The land traded a horse track for a shopping mall, then a mall for a warehouse. In the 2008 interior photograph, a fountain and planted beds still divide the walkways. Five years later, weeds had started to split the pavement outside the movie theater.",
+    "sources": [
+      "https://clevelandhistorical.org/items/show/711",
+      "https://en.wikipedia.org/wiki/Randall_Park_Mall"
+    ],
+    "events": [
+      {
+        "year": 1976,
+        "title": "Opening on a racetrack",
+        "detail": "Randall Park opened in August on the grounds of a former horse racing track."
+      },
+      {
+        "year": 1993,
+        "title": "Curtains in the arcade",
+        "detail": "The original three-screen theater closed. A neighboring shop used the space for storage."
+      },
+      {
+        "year": 1999,
+        "title": "A new marquee",
+        "detail": "A 12-screen Magic Johnson Theatres complex brought first-run films back to the property."
+      },
+      {
+        "year": 2009,
+        "title": "The concourse closes",
+        "detail": "Interior shops left by March. Several tenants with their own exterior doors stayed longer."
+      },
+      {
+        "year": 2014,
+        "title": "The first walls fall",
+        "detail": "Demolition started in December at the department store once occupied by Higbee’s and later Dillard’s."
+      },
+      {
+        "year": 2018,
+        "title": "From shops to shipping",
+        "detail": "Amazon opened a fulfillment center on the former shopping center grounds."
+      }
+    ],
+    "photos": [
+      {
+        "file": "randall-2008.jpg",
+        "year": 2008,
+        "caption": "Fountain and upper walkways in June",
+        "author": "Eddie~S",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Randall_Park_Mall.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "randall-2013.jpg",
+        "year": 2013,
+        "caption": "The abandoned food court entrance",
+        "author": "MikeKalasnik",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Food_Court_Entrance_-_Randall_Park_Mall.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "randall-2013-b.jpg",
+        "year": 2013,
+        "caption": "Former cinema across the parking lot",
+        "author": "MikeKalasnik",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Magic_Johnson_Theaters_-_Randall_Park_Mall.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "packard",
+    "name": "Packard Automotive Plant",
+    "city": "Detroit",
+    "state": "MI",
+    "kind": "Factory",
+    "status": "Partial",
+    "latitude": 42.3796167,
+    "longitude": -83.0289278,
+    "opened": 1903,
+    "closed": 1958,
+    "story": "In the early construction photograph, concrete columns give each window bay the same width. A century later, the same grid stood out against the sky after much of the glass and brick had disappeared. The surviving frame made a vast factory look almost transparent.",
+    "sources": [
+      "https://detroitmi.gov/news/city-detroit-and-detroit-economic-growth-corporation-announce-request-proposals-redevelopment-former",
+      "https://detroitmi.gov/news/city-begins-demolition-dangerous-portion-packard-plant-threatening-nearby-residents-neighboring",
+      "https://en.wikipedia.org/wiki/Packard_Automotive_Plant"
+    ],
+    "events": [
+      {
+        "year": 1903,
+        "title": "Packard comes to Detroit",
+        "detail": "A new automobile plant opened along East Grand Boulevard."
+      },
+      {
+        "year": 1905,
+        "title": "A concrete frame",
+        "detail": "Building No. 10 took shape with reinforced concrete supports and long rows of windows."
+      },
+      {
+        "year": 1958,
+        "title": "The factory closes",
+        "detail": "Packard’s industrial complex closed. Other firms kept parts of the site in use for storage and manufacturing."
+      },
+      {
+        "year": 2019,
+        "title": "The bridge comes down",
+        "detail": "The enclosed bridge linking the two sides of the plant collapsed over East Grand Boulevard in January."
+      },
+      {
+        "year": 2022,
+        "title": "Demolition crews return",
+        "detail": "Detroit began taking down a section that threatened a neighboring business."
+      },
+      {
+        "year": 2024,
+        "title": "A much smaller footprint",
+        "detail": "Crews removed most of the remaining plant while leaving sections along the boulevard for possible reuse."
+      }
+    ],
+    "photos": [
+      {
+        "file": "packard-2009.jpg",
+        "year": 2009,
+        "caption": "Exposed bays on the west side",
+        "author": "Albert duce",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Abandoned_Packard_Automobile_Factory_Detroit_200.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "packard-1905.jpg",
+        "year": 1905,
+        "caption": "Building No. 10 under construction",
+        "author": "Unknown photographer",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Packard_plant_no_10_construction.jpg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      },
+      {
+        "file": "packard-2022.jpg",
+        "year": 2022,
+        "caption": "Demolition work in September",
+        "author": "City of Detroit",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:6C5A3126_(52393645375).jpg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      }
+    ],
+    "drawing": {
+      "file": "packard-plan-1907.jpg",
+      "year": 1907,
+      "caption": "Second-floor plan and beam sections of the L-shaped Packard factory, published in Reinforced Concrete in Factory Construction, figure 63.",
+      "author": "Albert Kahn, architect · Atlas Portland Cement Company, publisher",
+      "license": "Public domain",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/41/Reinforced_concrete_in_factory_construction_%28IA_cu31924015354149%29.pdf#page=140",
+      "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+    }
+  },
+  {
+    "id": "kings",
+    "name": "Kings Theatre",
+    "city": "Brooklyn",
+    "state": "NY",
+    "kind": "Cinema",
+    "status": "Repurposed",
+    "latitude": 40.6458,
+    "longitude": -73.9575,
+    "opened": 1929,
+    "closed": 1977,
+    "story": "From Flatbush Avenue the Kings looks almost too narrow to hold a theater. Behind the marquee, two lobbies lead deep into the block, where the auditorium turns toward a stage in the northeast. Compare the faded sign from 2008 with the lettering above the restored entrance.",
+    "sources": [
+      "https://edc.nyc/project/kings-theatre",
+      "https://en.wikipedia.org/wiki/Kings_Theatre_(Brooklyn)"
+    ],
+    "events": [
+      {
+        "year": 1929,
+        "title": "A new picture palace",
+        "detail": "Loew’s opened the Kings in September with room for more than 3,600 people on two levels."
+      },
+      {
+        "year": 1952,
+        "title": "Jazz on the program",
+        "detail": "The Kings hosted its first jazz concerts alongside its regular movie screenings."
+      },
+      {
+        "year": 1977,
+        "title": "The screen goes dark",
+        "detail": "The cinema closed in August. Water and neglect damaged the decorative plaster over the following decades."
+      },
+      {
+        "year": 2012,
+        "title": "National recognition",
+        "detail": "The theater entered the National Register of Historic Places."
+      },
+      {
+        "year": 2013,
+        "title": "Restoration begins",
+        "detail": "Crews began work in January, rebuilding missing decoration and adapting the stage for live events."
+      },
+      {
+        "year": 2015,
+        "title": "A stage for concerts",
+        "detail": "The renovated venue opened in January. Diana Ross performed at the gala in February."
+      }
+    ],
+    "photos": [
+      {
+        "file": "kings-2015.jpg",
+        "year": 2015,
+        "caption": "The red curtain and restored stage",
+        "author": "Moucheraud",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kings_theatre.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "kings-2008.jpg",
+        "year": 2008,
+        "caption": "The marquee during the long closure",
+        "author": "Jim.henderson",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Lowes_Kings_Flatbush_front_jeh.JPG",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      },
+      {
+        "file": "kings-2015-b.jpg",
+        "year": 2015,
+        "caption": "Auditorium from the balcony",
+        "author": "Professorcornbread",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kings_Theatre_Interior_Pano.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "kings-2015-c.jpg",
+        "year": 2015,
+        "caption": "The reopened Flatbush Avenue entrance",
+        "author": "Jim.henderson",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kings_Theatre_Flatbush_finished_jeh.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "metrocenter",
+    "name": "Metrocenter",
+    "city": "Phoenix",
+    "state": "AZ",
+    "kind": "Mall",
+    "status": "Demolished",
+    "latitude": 33.575,
+    "longitude": -112.1215,
+    "opened": 1973,
+    "closed": 2020,
+    "story": "At Metrocenter, people could watch ice skaters from a food court styled like an airliner. The rink disappeared decades before the mall closed. Its location under the dining area later became a cinema, another place where crowds gathered out of the Phoenix heat.",
+    "sources": [
+      "https://www.kjzz.org/business/2025-09-25/demo-of-phoenixs-metrocenter-mall-is-finally-done-see-what-the-the-metropolitan-will-look-like",
+      "https://en.wikipedia.org/wiki/Metrocenter_(Phoenix,_Arizona)"
+    ],
+    "events": [
+      {
+        "year": 1973,
+        "title": "Two levels in the desert",
+        "detail": "A shopping center designed around five department stores opened in northwest Phoenix."
+      },
+      {
+        "year": 1990,
+        "title": "The ice melts",
+        "detail": "The skating rink closed. Builders later filled the overlook to give diners more room."
+      },
+      {
+        "year": 2007,
+        "title": "A remodeled interior",
+        "detail": "A renovation changed the food court and play area and added a community meeting room."
+      },
+      {
+        "year": 2020,
+        "title": "The last shopping day",
+        "detail": "Metrocenter closed on June 30 after years of dwindling occupancy."
+      },
+      {
+        "year": 2024,
+        "title": "Rail arrives",
+        "detail": "The Metro Parkway light rail station opened in January. Demolition of the mall began in November."
+      },
+      {
+        "year": 2025,
+        "title": "Clearing the site",
+        "detail": "Crews finished removing the main mall structure in September. Some separately used anchor space survived."
+      }
+    ],
+    "photos": [
+      {
+        "file": "metrocenter-2017.jpg",
+        "year": 2017,
+        "caption": "West entrance before closure",
+        "author": "Haken arizona",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Metrocenter8162017.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "metrocenter-2021.jpg",
+        "year": 2021,
+        "caption": "Former Macy’s entrance",
+        "author": "Copperstate12",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Metrocenter_Mall_Macy's,_Phoenix,_Arizona.jpg",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "file": "metrocenter-2021-b.jpg",
+        "year": 2021,
+        "caption": "Dillard’s on the outer drive",
+        "author": "Copperstate12",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Metrocenter_Mall_Dillard's_Phoenix,_Arizona.jpg",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "file": "metrocenter-2021-c.jpg",
+        "year": 2021,
+        "caption": "The covered walk outside Sears",
+        "author": "Copperstate12",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Metrocenter_Mall_Sears,_Phoenix,_Arizona.jpg",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "domino",
+    "name": "Domino Sugar Refinery",
+    "city": "Brooklyn",
+    "state": "NY",
+    "kind": "Factory",
+    "status": "Repurposed",
+    "latitude": 40.71444,
+    "longitude": -73.9675,
+    "opened": 1856,
+    "closed": 2004,
+    "story": "From the river, the brick shell still frames rows of tall openings. Look closely at the new roofline. Architects fitted a separate glass office building inside the old refinery, leaving space between the windows of the factory and the floors of its replacement.",
+    "sources": [
+      "https://pau.studio/work/the-domino-sugar-refinery-reimagined/",
+      "https://en.wikipedia.org/wiki/Domino_Sugar_Refinery"
+    ],
+    "events": [
+      {
+        "year": 1856,
+        "title": "A refinery on the river",
+        "detail": "The Havemeyer family opened a sugar refinery on the Williamsburg waterfront. Ships could unload directly at the plant."
+      },
+      {
+        "year": 1882,
+        "title": "Rebuilding after fire",
+        "detail": "A January fire destroyed the original works. Construction of the brick refinery followed."
+      },
+      {
+        "year": 2004,
+        "title": "Refining ends",
+        "detail": "Sugar production ceased after nearly a century and a half on the Brooklyn waterfront."
+      },
+      {
+        "year": 2007,
+        "title": "Protection for the core",
+        "detail": "New York City designated the filter, pan and finishing house as a landmark."
+      },
+      {
+        "year": 2018,
+        "title": "A public waterfront",
+        "detail": "Domino Park opened in June along the former factory’s East River frontage."
+      },
+      {
+        "year": 2023,
+        "title": "Glass behind the brick",
+        "detail": "The converted refinery reopened in September with a vaulted glass roof rising above the masonry."
+      }
+    ],
+    "photos": [
+      {
+        "file": "domino-2012.jpg",
+        "year": 2012,
+        "caption": "Brick walls and stacks before conversion",
+        "author": "Idamantium",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Historic_Domino_Sugar_Refinery.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "domino-2010.jpg",
+        "year": 2010,
+        "caption": "The works from Williamsburg Bridge",
+        "author": "Jim.henderson",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Domino_WBB_jeh.jpg",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "file": "domino-2023.jpg",
+        "year": 2023,
+        "caption": "The new glass roof in October",
+        "author": "Jakub Hałun",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Domino_Sugar_Refinery,_New_York_City,_20231001_1133_1047.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "michigan",
+    "name": "Michigan Theater",
+    "city": "Detroit",
+    "state": "MI",
+    "kind": "Cinema",
+    "status": "Repurposed",
+    "latitude": 42.3347,
+    "longitude": -83.0534,
+    "opened": 1926,
+    "closed": 1971,
+    "story": "The arched ceiling now hangs over parked cars. The theater and the offices above it shared a structure, so removing the auditorium outright would have put the tower at risk. The owners kept the shell and fitted three parking levels into the room.",
+    "sources": [
+      "https://www.historicdetroit.org/buildings/michigan-theatre",
+      "https://en.wikipedia.org/wiki/Michigan_Building"
+    ],
+    "events": [
+      {
+        "year": 1926,
+        "title": "A palace inside a tower",
+        "detail": "The Michigan opened in August with seating for about 4,000 beneath an elaborate ceiling."
+      },
+      {
+        "year": 1967,
+        "title": "A reprieve",
+        "detail": "A local theater operator bought the cinema and kept films on the screen after a change of ownership."
+      },
+      {
+        "year": 1971,
+        "title": "The last movie season",
+        "detail": "Regular film screenings ended in June. The building’s days as a performance venue continued."
+      },
+      {
+        "year": 1972,
+        "title": "Tables replace seats",
+        "detail": "Workers leveled the sloping floor in sections to make room for a supper club."
+      },
+      {
+        "year": 1976,
+        "title": "Amplifiers fall silent",
+        "detail": "After several years as a rock venue, the Michigan Palace closed."
+      },
+      {
+        "year": 1977,
+        "title": "Parking under plaster",
+        "detail": "Builders installed three parking decks, removing the balcony and grand staircase in the process."
+      }
+    ],
+    "photos": [
+      {
+        "file": "michigan-2017.jpg",
+        "year": 2017,
+        "caption": "Parking decks beneath the old ceiling",
+        "author": "grego1402",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:-theatre_-parking_-detroit_-detroitmichigan_-architecture_(33266429204).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "michigan-1926.jpg",
+        "year": 1926,
+        "caption": "The office tower and vertical theater sign",
+        "author": "Unknown photographer",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Michigan_Theater_Building.jpg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      }
+    ]
+  },
+  {
+    "id": "northland",
+    "name": "Northland Center",
+    "city": "Southfield",
+    "state": "MI",
+    "kind": "Mall",
+    "status": "Partial",
+    "latitude": 42.451167,
+    "longitude": -83.204667,
+    "opened": 1954,
+    "closed": 2015,
+    "story": "Victor Gruen arranged low shops around Hudson’s department store, with open courts between them. Later owners enclosed the walks. These photographs follow a single afternoon in March 2015, when the center was only weeks away from closing.",
+    "sources": [
+      "https://www.cityofsouthfield.com/news/meet-me-fountain-inside-history-northland-mall-event-set-oct-6-southfield-public-library",
+      "https://www.cityofsouthfield.com/sites/default/files/inline-files/Mayor%27sMemo%20%2364.pdf#page=3",
+      "https://en.wikipedia.org/wiki/Northland_Center"
+    ],
+    "events": [
+      {
+        "year": 1954,
+        "title": "Shopping in the open air",
+        "detail": "Hudson’s opened Northland in March. Delivery routes ran below the pedestrian courts."
+      },
+      {
+        "year": 1975,
+        "title": "A roof over the walks",
+        "detail": "An enclosure transformed the open-air center into an indoor mall. JCPenney joined the property."
+      },
+      {
+        "year": 1991,
+        "title": "A new place to eat",
+        "detail": "A food court and T.J. Maxx joined the shopping center."
+      },
+      {
+        "year": 2015,
+        "title": "The last tenants leave",
+        "detail": "The mall closed in April. Southfield bought the property later that year."
+      },
+      {
+        "year": 2017,
+        "title": "The first demolition",
+        "detail": "Crews began removing the former Target store in October."
+      },
+      {
+        "year": 2025,
+        "title": "Housing takes shape",
+        "detail": "Southfield reported work inside the first apartments and preparations to reuse the Hudson’s building."
+      }
+    ],
+    "photos": [
+      {
+        "file": "northland-2015.jpg",
+        "year": 2015,
+        "caption": "West hallway at 2:21 p.m.",
+        "author": "Nikolai Nolan",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northland_Center_(West_Hallway).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "northland-2015-b.jpg",
+        "year": 2015,
+        "caption": "Center hallway at 2:26 p.m.",
+        "author": "Nikolai Nolan",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northland_Center_(Center_Hallway).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "northland-2015-c.jpg",
+        "year": 2015,
+        "caption": "Food court at 2:35 p.m.",
+        "author": "Nikolai Nolan",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northland_Center_Food_Court_(Center).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "northland-2015-d.jpg",
+        "year": 2015,
+        "caption": "Center court at 2:40 p.m.",
+        "author": "Nikolai Nolan",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Center_Court_at_Northland_Center_(Southeast_View).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "northland-2015-e.jpg",
+        "year": 2015,
+        "caption": "View from the west at 3:00 p.m.",
+        "author": "Nikolai Nolan",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northland_Center_(West_View).jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "astrodome",
+    "name": "Houston Astrodome",
+    "city": "Houston",
+    "state": "TX",
+    "kind": "Other",
+    "status": "Closed",
+    "latitude": 29.685,
+    "longitude": -95.40778,
+    "opened": 1965,
+    "closed": 2009,
+    "story": "Baseball moved indoors beneath a span of steel and translucent roof panels. The grass struggled in the low light, so an artificial field took its place. Compare the packed stands around the animated scoreboard with the empty sweep of the seating bowl in 2004.",
+    "sources": [
+      "https://astrodomeconservancy.org/history/",
+      "https://en.wikipedia.org/wiki/Astrodome"
+    ],
+    "events": [
+      {
+        "year": 1965,
+        "title": "A season under glass",
+        "detail": "The Astros moved into the covered stadium, bringing major league baseball into air conditioning."
+      },
+      {
+        "year": 1966,
+        "title": "A new playing surface",
+        "detail": "Artificial turf replaced the struggling grass. The new surface took the name AstroTurf."
+      },
+      {
+        "year": 1999,
+        "title": "The team moves on",
+        "detail": "The Houston Astros completed their final season here before moving to a downtown ballpark."
+      },
+      {
+        "year": 2005,
+        "title": "A shelter after Katrina",
+        "detail": "The stadium temporarily housed people displaced from New Orleans by Hurricane Katrina."
+      },
+      {
+        "year": 2009,
+        "title": "Public events end",
+        "detail": "Without a certificate of occupancy, the stadium officially closed to the public."
+      },
+      {
+        "year": 2014,
+        "title": "Historic designation",
+        "detail": "The Astrodome joined the National Register of Historic Places."
+      }
+    ],
+    "photos": [
+      {
+        "file": "astrodome-1969.jpg",
+        "year": 1969,
+        "caption": "The scoreboard during a June game",
+        "author": "Bill Wilson",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Astrodome_scoreboard_1969.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "astrodome-1965.jpg",
+        "year": 1965,
+        "caption": "An evening crowd in the opening year",
+        "author": "Ted Rozumalski",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Astrodome_1965.jpeg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      },
+      {
+        "file": "astrodome-2004.jpg",
+        "year": 2004,
+        "caption": "Football field and empty stands",
+        "author": "Jet Lowe, Historic American Engineering Record",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Astrodome_interior_2004.jpg",
+        "licenseURL": "https://commons.wikimedia.org/wiki/Help:Public_domain"
+      },
+      {
+        "file": "astrodome-2014.jpg",
+        "year": 2014,
+        "caption": "The dome from the parking lot",
+        "author": "EricEnfermero",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Reliant_Astrodome_in_January_2014.jpg",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

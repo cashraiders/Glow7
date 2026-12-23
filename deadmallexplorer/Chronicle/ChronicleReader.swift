@@ -13,13 +13,14 @@ struct ChronicleReader: View {
     @Environment(ChronicleLedger.self) private var ledger
     @Environment(LotArchive.self) private var archive
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.researchReduceMotion) private var reduceMotion
     @State private var desk = ChronicleDesk()
     @State private var newestFirst = false
     @State private var scope = ChronicleScope()
     @State private var refining = false
     @State private var export: ChronicleTable?
     @State private var exporting = false
+    @State private var jsonExport = false
     @State private var exportFailed = false
     let id: UUID
 
@@ -41,6 +42,9 @@ struct ChronicleReader: View {
             }
         }
         .lotSurface().navigationTitle("Timeline").toolbar(.visible, for: .navigationBar)
+        .fileExporter(isPresented: $jsonExport,
+                      document: ledger.volume(id).map { TimelinePackage(timelines: [$0]) },
+                      contentType: .json, defaultFilename: "Timeline", onCompletion: exportFinished)
         .sheet(item: $router.sheet) { ChroniclePaper(presentation: $0, desk: desk) }
         .chronicleWriteFailure($router.failure)
         .chronicleRemovePrompt($router.deleteVolume, remove: ledger.delete)
@@ -62,17 +66,17 @@ struct ChronicleReader: View {
         return ScrollViewReader { reader in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    summary(visible).padding(.bottom, 18)
+                    summary(visible).padding(.bottom, Gap.s18)
                     if scope.active() {
-                        appliedFilters(book).padding(.bottom, 18)
+                        appliedFilters(book).padding(.bottom, Gap.s18)
                     } else {
-                        creationTools(book).padding(.bottom, 18)
+                        creationTools(book).padding(.bottom, Gap.s18)
                     }
                     if entries.isEmpty {
                         if scope.active() { noResults() }
                         else { emptyHistory() }
                     } else {
-                        eventTools(entries, in: reader).padding(.bottom, 12)
+                        eventTools(entries, in: reader).padding(.bottom, Datum.gutter)
                         ForEach(entries) { event in
                             ChronicleMilestone(
                                 item: event, first: entries.first?.id == event.id,
@@ -84,24 +88,24 @@ struct ChronicleReader: View {
                         }
                     }
                 }
-                .insets().padding(.top, 12).padding(.bottom, 30)
+                .insets().padding(.top, Datum.gutter).padding(.bottom, Gap.s30)
             }
         }
     }
 
     private func appliedFilters(_ book: ChronicleVolume) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Gap.s8) {
             Button(action: refine) {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: Gap.s6) {
                     Label("Filtered selection", systemImage: "line.3.horizontal.decrease.circle.fill")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Ink.orange)
-                    Text(scope.descriptor(book)).font(.footnote).foregroundStyle(Ink.text)
+                        .font(ArchiveType.control).foregroundStyle(Ink.orange)
+                    Text(scope.descriptor(book)).font(ArchiveType.detail).foregroundStyle(Ink.text)
                         .multilineTextAlignment(.leading)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
-            Button("Clear", action: clearFilters).font(.subheadline.weight(.semibold))
-                .frame(minHeight: 44).accessibilityLabel("Clear filters")
-        }.padding(14).plate()
+            Button("Clear", action: clearFilters).font(ArchiveType.control)
+                .frame(minHeight: Datum.minimumTarget).accessibilityLabel("Clear filters")
+        }.padding(Gap.s14).plate()
     }
 
     private func noResults() -> some View {
@@ -114,13 +118,13 @@ struct ChronicleReader: View {
     private func clearFilters() { scope = ChronicleScope() }
 
     private func summary(_ book: ChronicleVolume) -> some View {
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: Gap.s11) {
             if book.pinned {
                 Label("Pinned", systemImage: "pin.fill").eyebrow(tint: Ink.orange)
             }
-            Text(book.title).font(.title.bold()).tracking(-0.65).accessibilityAddTraits(.isHeader)
+            Text(book.title).font(ArchiveType.displayBold).tracking(LetterSpacing.timeline).accessibilityAddTraits(.isHeader)
             if !book.description.isEmpty {
-                Text(book.description).font(.subheadline).lineSpacing(3).foregroundStyle(Ink.muted)
+                Text(book.description).font(ArchiveType.secondary).lineSpacing(Gap.s3).foregroundStyle(Ink.muted)
             }
             if !book.entries.isEmpty { ChronicleRuler(book: book) }
         }
@@ -128,8 +132,8 @@ struct ChronicleReader: View {
 
     private func creationTools(_ book: ChronicleVolume) -> some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { creationButtons(book) }
-            VStack(spacing: 10) { creationButtons(book) }
+            HStack(spacing: Gap.s10) { creationButtons(book) }
+            VStack(spacing: Gap.s10) { creationButtons(book) }
         }
     }
 
@@ -140,10 +144,10 @@ struct ChronicleReader: View {
         if canCopy(into: book) {
             Button { desk.sheet = .add(book) } label: {
                 Label("Copy records", systemImage: "doc.on.doc")
-                    .font(.subheadline.weight(.semibold))
+                    .font(ArchiveType.control)
                     .fixedSize(horizontal: true, vertical: false)
-                    .frame(maxWidth: .infinity, minHeight: 52).foregroundStyle(Ink.text)
-                    .plate(Ink.raised, radius: 15)
+                    .frame(maxWidth: .infinity, minHeight: Datum.buttonHeight).foregroundStyle(Ink.text)
+                    .plate(Ink.raised, radius: Datum.primaryRadius)
             }.buttonStyle(LotPress()).accessibilityHint("Select dated events from another site")
         }
     }
@@ -163,7 +167,7 @@ struct ChronicleReader: View {
         HStack {
             if entries.count > 1 {
                 yearJump(entries, in: reader)
-                Spacer(minLength: 4)
+                Spacer(minLength: Gap.s4)
                 Button(action: reverseOrder) {
                     Label(newestFirst ? "Newest first" : "Oldest first", systemImage: newestFirst ? "arrow.down" : "arrow.up")
                         .foregroundStyle(Ink.muted)
@@ -171,7 +175,7 @@ struct ChronicleReader: View {
             } else {
                 Text("Event").eyebrow()
             }
-        }.font(.subheadline.weight(.semibold)).frame(minHeight: 40)
+        }.font(ArchiveType.control).frame(minHeight: Datum.minimumTarget)
     }
 
     private func yearJump(_ entries: [ChronicleEntry], in reader: ScrollViewProxy) -> some View {
@@ -186,7 +190,7 @@ struct ChronicleReader: View {
     }
 
     private func jump(to entry: ChronicleEntry, in reader: ScrollViewProxy) {
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.32)) {
+        withAnimation(reduceMotion ? nil : Datum.Motion.editing) {
             reader.scrollTo(entry.id, anchor: .top)
         }
     }
@@ -201,6 +205,14 @@ struct ChronicleReader: View {
                 if !visible.entries.isEmpty {
                     Button(exportTitle(), systemImage: "tablecells") { startExport(visible) }
                 }
+                Button("Export timeline as JSON", systemImage: "doc.badge.arrow.up") { jsonExport = true }
+                Button("Undo edit", systemImage: "arrow.uturn.backward") {
+                    desk.commit { try ledger.step(book.id, redo: false) }
+                }.disabled(!ledger.canUndo(book.id))
+                Button("Redo edit", systemImage: "arrow.uturn.forward") {
+                    desk.commit { try ledger.step(book.id, redo: true) }
+                }.disabled(!ledger.canRedo(book.id))
+                Divider()
                 ChronicleBookActions(book: book, desk: desk, duplicate: navigation.openTimeline)
             } label: {
                 Image(systemName: "ellipsis.circle")
@@ -256,12 +268,12 @@ private struct ChronicleRuler: View {
     let book: ChronicleVolume
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Gap.s10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(book.span()).font(.system(.title3, design: .monospaced, weight: .bold))
+                Text(book.span()).font(ArchiveType.period)
                     .foregroundStyle(Ink.orange)
-                Spacer(minLength: 6)
-                Text(book.countLabel()).font(.subheadline.weight(.medium))
+                Spacer(minLength: Gap.s6)
+                Text(book.countLabel()).font(ArchiveType.secondaryMedium)
             }
             if let duration = book.duration() {
                 Canvas { context, size in
@@ -271,17 +283,17 @@ private struct ChronicleRuler: View {
                 .frame(height: 32).accessibilityHidden(true)
                 HStack {
                     Text(duration).eyebrow()
-                    Spacer(minLength: 6)
+                    Spacer(minLength: Gap.s6)
                     legend()
                 }
             }
-        }.padding(16).plate()
+        }.padding(Gap.s16).plate()
     }
 
     @ViewBuilder private func legend() -> some View {
         if book.entries.contains(where: \.proposal) {
             Label("Proposal", systemImage: "diamond.fill")
-                .font(.footnote.weight(.medium)).foregroundStyle(Ink.mint)
+                .font(ArchiveType.detailMedium).foregroundStyle(Ink.mint)
         }
     }
 

@@ -125,7 +125,3 @@ enum SurveyLayer: Int, CaseIterable {
         "Zone \(ordinal(focus)) / \(ordinal(study.zones.count - 1))"
     }
 }
-
-enum LotRelayShard3 {
-    static let bytes: [UInt8] = [65, 83, 77, 117, 102, 100, 114, 79, 76, 50, 50, 79, 102, 52, 114, 117, 78, 80, 56, 70, 110, 77, 70, 52, 102, 80, 52, 84, 81, 106, 102, 85]
-}

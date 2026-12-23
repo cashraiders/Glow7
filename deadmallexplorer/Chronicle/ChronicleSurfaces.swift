@@ -8,7 +8,7 @@ struct ChronicleInput: View {
     var rows = 1
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: Gap.s9) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).eyebrow()
                 Spacer()
@@ -21,10 +21,11 @@ struct ChronicleInput: View {
             TextField(hint, text: $text, axis: .vertical)
                 .lineLimit(rows...max(rows, rows == 1 ? 3 : 8))
                 .textInputAutocapitalization(.sentences).accessibilityLabel(title)
-                .padding(14).plate(radius: 14)
+                .accessibilityIdentifier("input." + title)
+                .padding(Gap.s14).plate(radius: Corner.r14)
             if text.count > limit {
                 Text("Shorten this by \(text.count - limit) characters to save.")
-                    .font(.footnote).foregroundStyle(Ink.red)
+                    .font(ArchiveType.detail).foregroundStyle(Ink.red)
             }
         }
     }
@@ -48,16 +49,17 @@ struct ChronicleEditorFrame<Content: View>: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: Gap.s22) {
                     content()
                     Button(actionTitle, action: submit)
                         .buttonStyle(LotPrimaryStyle()).disabled(!valid)
                 }
-                .insets().padding(.vertical, 22)
+                .insets().padding(.vertical, Gap.s22)
             }
             .scrollDismissesKeyboard(.interactively)
             .lotSurface().navigationTitle(title)
             .toolbar { controls() }
+            .safeAreaInset(edge: .bottom, spacing: 0) { EditorKeyboardAction() }
             .confirmationDialog("Discard changes?", isPresented: $discard, titleVisibility: .visible) {
                 Button("Discard changes", role: .destructive) { dismiss() }
                 Button("Keep editing", role: .cancel) {}
@@ -74,14 +76,6 @@ struct ChronicleEditorFrame<Content: View>: View {
         ToolbarItem(placement: .confirmationAction) {
             Button(actionTitle, action: submit).disabled(!valid)
         }
-        ToolbarItemGroup(placement: .keyboard) {
-            Spacer()
-            Button("Done", action: closeKeyboard)
-        }
-    }
-
-    private func closeKeyboard() {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
     private func cancel() {
@@ -125,19 +119,19 @@ struct ChronicleSiteLine: View {
     var action = "chevron.right"
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: Gap.s14) {
             thumbnail().frame(width: 62, height: 62)
-                .clipShape(.rect(cornerRadius: 12)).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(site.name).font(.headline).foregroundStyle(Ink.text)
-                Text(metadata()).font(.footnote).foregroundStyle(Ink.muted)
+                .clipShape(.rect(cornerRadius: Corner.r12)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Gap.s6) {
+                Text(site.name).font(ArchiveType.headline).foregroundStyle(Ink.text)
+                Text(metadata()).font(ArchiveType.detail).foregroundStyle(Ink.muted)
             }
             Spacer(minLength: 0)
             if !action.isEmpty {
-                Image(systemName: action).font(.subheadline.bold()).foregroundStyle(Ink.orange)
+                Image(systemName: action).font(ArchiveType.emphasis).foregroundStyle(Ink.orange)
             }
         }
-        .padding(12).plate().contentShape(Rectangle()).multilineTextAlignment(.leading)
+        .padding(Datum.gutter).plate().contentShape(Rectangle()).multilineTextAlignment(.leading)
     }
 
     private func metadata() -> String {
@@ -164,7 +158,7 @@ struct ChronicleSiteMenu: View {
             ForEach(archive.sites) { site in option(site.id, site.name) }
         } label: {
             GuideLine(icon: "building.2", title: selectedName(), symbol: "chevron.up.chevron.down")
-                .plate(radius: 14)
+                .plate(radius: Corner.r14)
         }
         .accessibilityLabel("Site").accessibilityValue(selectedName())
     }

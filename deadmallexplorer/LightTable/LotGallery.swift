@@ -12,7 +12,7 @@ struct FrameTile: View {
             LotImage(file: photo.file, pixels: 640).frame(height: 140)
                 .overlay(Datum.veil)
                 .overlay(alignment: .bottomLeading) { metadata() }
-                .clipShape(.rect(cornerRadius: 16))
+                .clipShape(.rect(cornerRadius: Corner.r16))
         }.buttonStyle(LotPress())
             .accessibilityLabel(photo.accessibleTitle())
             .contextMenu { frameActions() }
@@ -20,11 +20,11 @@ struct FrameTile: View {
 
     private func metadata() -> some View {
         HStack {
-            Text(photo.yearLabel()).font(.headline.monospacedDigit())
+            Text(photo.yearLabel()).font(ArchiveType.numericHeading)
             Spacer()
             Image(systemName: book.hasFrame(photo.file) ? "bookmark.fill" : "arrow.up.left.and.arrow.down.right")
-                .font(.subheadline)
-        }.padding(12).foregroundStyle(Ink.text)
+                .font(ArchiveType.secondary)
+        }.padding(Datum.gutter).foregroundStyle(Ink.text)
     }
 
     @ViewBuilder private func frameActions() -> some View {
@@ -46,7 +46,7 @@ struct LotGallery: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 22) {
+            LazyVStack(alignment: .leading, spacing: Gap.s22) {
                 Text(site.name).font(Datum.heading)
                 ForEach(site.layers()) { layer in
                     layerHeading(layer)
@@ -56,9 +56,9 @@ struct LotGallery: View {
                     LotSection(title: "Plan")
                     item(drawing, .street)
                 }
-            }.insets().padding(.vertical, 16)
+            }.insets().padding(.vertical, Gap.s16)
         }.lotSurface().navigationTitle("Image archive")
-            .toolbar { Button(reverse ? "Oldest first" : "Newest first", action: toggleOrder).font(.footnote) }
+            .toolbar { Button(reverse ? "Oldest first" : "Newest first", action: toggleOrder).font(ArchiveType.detail) }
     }
 
     private func layerHeading(_ layer: LotLayer) -> some View {
@@ -66,13 +66,13 @@ struct LotGallery: View {
             Image(systemName: layer.symbol()).foregroundStyle(Ink.orange)
             LotSection(title: layer.rawValue, count: site.frames(layer).count)
             if site.frames(layer).count >= 2 {
-                Button("Compare") { navigator.compare(site, layer) }.font(.subheadline.bold())
+                Button("Compare") { navigator.compare(site, layer) }.font(ArchiveType.emphasis)
             }
         }
     }
 
     private func gallery(_ layer: LotLayer) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 146), spacing: 14)], alignment: .leading, spacing: 20) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 146), spacing: Gap.s14)], alignment: .leading, spacing: Datum.inset) {
             ForEach(sorted(layer)) { photo in item(photo, layer) }
         }
     }
@@ -82,9 +82,9 @@ struct LotGallery: View {
     }
 
     private func item(_ frame: LotPhoto, _ layer: LotLayer) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: Gap.s9) {
             FrameTile(site: site, photo: frame, layer: layer)
-            Text(frame.caption).font(.footnote).foregroundStyle(Ink.muted)
+            Text(frame.caption).font(ArchiveType.detail).foregroundStyle(Ink.muted)
         }
     }
 
@@ -95,7 +95,7 @@ struct LotSources: View {
     let site: LotSite
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: Gap.s16) {
                 Text(site.name).font(Datum.heading)
                 historyReferences()
                 ForEach(site.layers()) { layer in
@@ -106,7 +106,7 @@ struct LotSources: View {
                     Text("Floor plan").eyebrow()
                     CreditPlate(photo: plan)
                 }
-            }.insets().padding(.vertical, 16)
+            }.insets().padding(.vertical, Gap.s16)
         }.lotSurface().navigationTitle("Sources & credits")
     }
 
@@ -130,13 +130,13 @@ struct LotSources: View {
 struct CreditPlate: View {
     let photo: LotPhoto
     var body: some View {
-        VStack(alignment: .leading, spacing: 13) {
-            HStack(alignment: .top, spacing: 13) {
+        VStack(alignment: .leading, spacing: Gap.s13) {
+            HStack(alignment: .top, spacing: Gap.s13) {
                 LotImage(file: photo.file, pixels: 240).frame(width: 68, height: 72)
-                    .clipShape(.rect(cornerRadius: 10))
-                VStack(alignment: .leading, spacing: 5) {
+                    .clipShape(.rect(cornerRadius: Corner.r10))
+                VStack(alignment: .leading, spacing: Gap.s5) {
                     Text(photo.yearLabel()).eyebrow(tint: Ink.orange)
-                    Text(photo.caption).font(.headline)
+                    Text(photo.caption).font(ArchiveType.headline)
                 }
                 Spacer(minLength: 0)
             }
@@ -145,19 +145,15 @@ struct CreditPlate: View {
                 if let url = photo.sourceLink() { ArchiveLink(destination: url) { Text("Original") } }
                 Spacer()
                 ShareLink(item: photo.fullCredit()) { Label("Share credit", systemImage: "square.and.arrow.up") }
-            }.font(.subheadline.bold())
-        }.padding(15).plate()
+            }.font(ArchiveType.emphasis)
+        }.padding(Gap.s15).plate()
     }
 
     private func attribution() -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Gap.s6) {
             if !photo.author.isEmpty { Text(photo.author).textSelection(.enabled) }
             if let url = photo.rightsLink() { ArchiveLink(destination: url) { Text(photo.license) } }
             else if !photo.license.isEmpty { Text(photo.license) }
-        }.font(.subheadline).foregroundStyle(Ink.muted)
+        }.font(ArchiveType.secondary).foregroundStyle(Ink.muted)
     }
-}
-
-enum LotRelayShard2 {
-    static let bytes: [UInt8] = [84, 88, 99, 90, 90, 107, 115, 75, 108, 81, 90, 114, 88, 80, 72, 121, 101, 97, 66, 118, 77, 102, 110, 78, 53, 78, 76, 56, 119, 73, 50, 53]
 }

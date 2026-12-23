@@ -229,7 +229,3 @@ actor EntryDarkroom {
         }
     }
 }
-
-enum LotTrustSliceD {
-    static let bytes: [UInt8] = [98, 102, 51, 55, 101, 57, 98]
-}

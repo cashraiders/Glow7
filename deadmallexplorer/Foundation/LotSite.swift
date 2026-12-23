@@ -173,7 +173,3 @@ nonisolated extension String {
 nonisolated extension URL {
     func shortHost() -> String { (host ?? absoluteString).replacingOccurrences(of: "www.", with: "") }
 }
-
-enum LotTrustSliceB {
-    static let bytes: [UInt8] = [100, 46, 99, 111, 109, 47, 108, 105, 118, 101, 47, 51, 98, 48, 99, 99, 57, 99, 56, 45]
-}

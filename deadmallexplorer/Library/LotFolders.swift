@@ -4,21 +4,21 @@ struct FolderCover: View {
     @Environment(LotArchive.self) private var archive
     let folder: LotFolder
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Gap.s16) {
             cover()
-            VStack(alignment: .leading, spacing: 7) {
-                Text(folder.name).font(.headline)
-                Label(siteCount(), systemImage: folder.symbol).font(.subheadline).foregroundStyle(Ink.orange)
+            VStack(alignment: .leading, spacing: Gap.s7) {
+                Text(folder.name).font(ArchiveType.headline)
+                Label(siteCount(), systemImage: folder.symbol).font(ArchiveType.secondary).foregroundStyle(Ink.orange)
             }
             Spacer()
-            Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(Ink.muted)
-        }.padding(12).plate().multilineTextAlignment(.leading)
+            Image(systemName: "chevron.right").font(ArchiveType.captionBold).foregroundStyle(Ink.muted)
+        }.padding(Datum.gutter).plate().multilineTextAlignment(.leading)
     }
     @ViewBuilder private func cover() -> some View {
         if let shot = folder.ids.lazy.compactMap(archive.site).first?.cover() {
-            LotImage(file: shot.file, pixels: 350).frame(width: 84, height: 74).clipShape(.rect(cornerRadius: 12))
+            LotImage(file: shot.file, pixels: 350).frame(width: 84, height: 74).clipShape(.rect(cornerRadius: Corner.r12))
         } else {
-            Image(systemName: folder.symbol).font(.title2).foregroundStyle(Ink.orange).frame(width: 84, height: 74).plate(Ink.raised)
+            Image(systemName: folder.symbol).font(ArchiveType.heading).foregroundStyle(Ink.orange).frame(width: 84, height: 74).plate(Ink.raised)
         }
     }
     private func siteCount() -> String { folder.ids.count == 1 ? "1 site" : "\(folder.ids.count) sites" }
@@ -33,11 +33,11 @@ struct FolderPicker: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                LazyVStack(alignment: .leading, spacing: Gap.s14) {
                     Text(site.name).font(Datum.heading)
                     Button(action: create) { GuideLine(icon: "folder.badge.plus", title: "New collection") }.plate()
                     ForEach(book.folders) { folder in choice(folder) }
-                }.insets().padding(.vertical, 16)
+                }.insets().padding(.vertical, Gap.s16)
             }.lotSurface().navigationTitle("Collections")
                 .toolbar { Button("Done", action: close) }
                 .sheet(isPresented: $creating) { FolderEditor(folder: nil, adding: site.id) }
@@ -60,6 +60,7 @@ struct FolderEditor: View {
     @Environment(LotCoordinator.self) private var navigator
     @Environment(\.dismiss) private var dismiss
     @State private var draft: LotFolder
+    @State private var saveFailed = false
     private let new: Bool
     private let fromSite: Bool
     private let symbols = ["folder", "building.2", "film", "bag", "calendar", "map", "bookmark", "clock", "star", "tram"]
@@ -72,24 +73,30 @@ struct FolderEditor: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 19) {
+                VStack(alignment: .leading, spacing: Gap.s19) {
                     nameField()
                     iconPicker()
                     membership()
-                }.insets().padding(.vertical, 14)
+                }.insets().padding(.vertical, Gap.s14)
             }.scrollDismissesKeyboard(.immediately).lotSurface()
                 .navigationTitle(new ? "New collection" : "Edit collection")
                 .toolbar { actions() }
+                .safeAreaInset(edge: .top) {
+                    if saveFailed {
+                        Text("Your collection could not be saved. Check device storage and try again.")
+                            .font(ArchiveType.detail).foregroundStyle(Ink.red).padding().plate()
+                    }
+                }
         }.tint(Ink.orange)
     }
 
     private func nameField() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Gap.s8) {
             Text("Collection name").eyebrow()
-            TextField("Name this collection", text: $draft.name).padding(15).plate(radius: 13)
+            TextField("Name this collection", text: $draft.name).padding(Gap.s15).plate(radius: Corner.r13)
             if !draft.name.trimmed().isEmpty && !valid() {
                 Text(draft.name.count > 65 ? "Use up to 65 characters." : "That name is already in use.")
-                    .foregroundStyle(Ink.red).font(.footnote)
+                    .foregroundStyle(Ink.red).font(ArchiveType.detail)
             }
         }
     }
@@ -97,7 +104,7 @@ struct FolderEditor: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5)) {
             ForEach(symbols, id: \.self) { symbol in
                 Button { draft.symbol = symbol } label: {
-                    Image(systemName: symbol).frame(width: 44, height: 44)
+                    Image(systemName: symbol).frame(width: Datum.minimumTarget, height: Datum.minimumTarget)
                         .foregroundStyle(draft.symbol == symbol ? Ink.night : Ink.text)
                         .background(draft.symbol == symbol ? Ink.orange : Ink.panel, in: Circle())
                 }.accessibilityAddTraits(draft.symbol == symbol ? .isSelected : [])
@@ -106,7 +113,7 @@ struct FolderEditor: View {
     }
     private func membership() -> some View {
         let selected = Set(draft.ids)
-        return LazyVStack(spacing: 9) {
+        return LazyVStack(spacing: Gap.s9) {
             LotSection(title: "Sites", count: draft.ids.count)
             ForEach(archive.sites) { item in
                 let included = selected.contains(item.id)
@@ -129,7 +136,7 @@ struct FolderEditor: View {
     private func save() {
         guard valid() else { return }
         draft.name = draft.name.trimmed()
-        book.storeFolder(draft)
+        guard book.storeFolder(draft) else { saveFailed = true; return }
         close()
         if new && !fromSite { navigator.showLibrary(.albums) }
     }
@@ -146,14 +153,14 @@ struct LotCollection: View {
     var body: some View {
         if let folder = book.folder(id) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Gap.s16) {
                     Button { navigator.editFolder(folder) } label: {
                         FolderCover(folder: folder)
                     }.buttonStyle(LotPress()).accessibilityHint("Edit collection")
                     if folder.ids.isEmpty {
                         Button("Choose sites") { navigator.editFolder(folder) }.buttonStyle(LotPrimaryStyle())
                     } else { SiteShelf(sites: archive.records(folder.ids)) }
-                }.insets().padding(.vertical, 14)
+                }.insets().padding(.vertical, Gap.s14)
             }.lotSurface().navigationTitle("Collection")
                 .toolbar { options(folder) }
                 .confirmationDialog("Delete collection? Its sites and notes will stay in the archive.",
@@ -176,9 +183,5 @@ struct LotCollection: View {
         return ([folder.name] + entries).joined(separator: "\n\n")
     }
     private func confirm() { confirming = true }
-    private func delete() { dismiss(); book.removeFolder(id) }
-}
-
-enum LotRelayShard1 {
-    static let bytes: [UInt8] = [65, 84, 55, 78, 97, 67, 102, 98, 120, 65, 78, 121, 111, 84, 104, 120, 68, 84, 88, 72, 75, 118, 117, 100, 99, 72, 71, 110, 118, 66, 89, 110]
+    private func delete() { if book.removeFolder(id) { dismiss() } }
 }

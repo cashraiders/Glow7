@@ -4,29 +4,16 @@ struct ComparisonPane: View {
     let first: LotPhoto
     let last: LotPhoto
     @Binding var split: Double
-    let blend: Bool
     var pixels = 960
+    var lensY: Binding<Double> = .constant(0.5)
+    var mode: RevealMode = .divider
 
     var body: some View {
-        GeometryReader { geo in
-            let width = geo.size.width
-            ZStack {
-                LotImage(file: last.file, pixels: pixels)
-                LotImage(file: first.file, pixels: pixels)
-                    .frame(width: width)
-                    .frame(width: blend ? width : width * split, alignment: .leading)
-                    .clipped()
-                    .frame(width: width, alignment: .leading)
-                    .opacity(blend ? split : 1)
-                if !blend { divider(width) }
+        PairAdapter(first: first, last: last, pixels: pixels, x: $split, y: lensY,
+                    mode: mode)
+            .overlay(alignment: .top) {
+                dates().dynamicTypeSize(...DynamicTypeSize.xxxLarge).allowsHitTesting(false)
             }
-            .overlay(alignment: .top) { dates() }
-            .contentShape(Rectangle())
-            .gesture(drag(width))
-        }.accessibilityElement(children: .ignore)
-            .accessibilityLabel("Compare \(first.accessibleTitle()) and \(last.accessibleTitle())")
-            .accessibilityValue("\(Int(split * 100)) percent")
-            .accessibilityAdjustableAction(adjust)
     }
 
     private func dates() -> some View {
@@ -34,31 +21,37 @@ struct ComparisonPane: View {
             tag(first.yearLabel(), color: Ink.orange)
             Spacer()
             tag(last.yearLabel(), color: Ink.text)
-        }.padding(13)
+        }.padding(Gap.s13)
     }
     private func tag(_ title: String, color: Color) -> some View {
-        Text(title).font(.system(.subheadline, design: .monospaced, weight: .bold)).foregroundStyle(color)
-            .padding(.horizontal, 10).padding(.vertical, 7).background(Ink.shade.opacity(0.82), in: .rect(cornerRadius: 8))
+        Text(title).font(ArchiveType.numericLabel).foregroundStyle(color)
+            .padding(.horizontal, Gap.s10).padding(.vertical, Gap.s7).background(Ink.shade.opacity(0.82), in: .rect(cornerRadius: Corner.r8))
     }
-    private func divider(_ width: CGFloat) -> some View {
-        Rectangle().fill(Ink.text).frame(width: 2)
-            .overlay {
-                Image(systemName: "arrow.left.and.right")
-                    .font(.system(size: 17, weight: .bold)).foregroundStyle(Ink.night)
-                    .frame(width: 41, height: 41).background(Ink.orange, in: Circle())
-                    .overlay(Circle().strokeBorder(Ink.text, lineWidth: 2))
-            }.shadow(color: Ink.shade.opacity(0.42), radius: 5)
-            .offset(x: (split - 0.5) * width)
+}
+
+private struct PairAdapter: UIViewControllerRepresentable {
+    let first: LotPhoto
+    let last: LotPhoto
+    let pixels: Int
+    @Binding var x: Double
+    @Binding var y: Double
+    let mode: RevealMode
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+    func makeUIViewController(context: Context) -> RevealController { RevealController() }
+    func updateUIViewController(_ controller: RevealController, context: Context) {
+        context.coordinator.adapter = self
+        controller.display(first: first, last: last, pixels: pixels, point: RevealPosition(x: x, y: y),
+                           mode: mode, delegate: context.coordinator)
     }
-    private func drag(_ width: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 0).onChanged { gesture in
-            setPosition(gesture.location.x / max(1, width))
+
+    final class Coordinator: RevealDelegate {
+        var adapter: PairAdapter
+        init(_ adapter: PairAdapter) { self.adapter = adapter }
+        func revealMoved(_ point: RevealPosition) {
+            adapter.x = point.x
+            adapter.y = point.y
         }
-    }
-    private func adjust(_ direction: AccessibilityAdjustmentDirection) { setPosition(split + (direction == .increment ? 0.1 : -0.1)) }
-    private func setPosition(_ fraction: Double) {
-        let next = min(max(fraction, 0), 1)
-        if next != split { split = next }
     }
 }
 
@@ -70,7 +63,9 @@ struct ComparisonPane: View {
     var first: LotPhoto?
     var last: LotPhoto?
     private(set) var frames: [LotPhoto] = []
-    var blend = false
+    var mode: RevealMode = .divider
+    var split = 0.5
+    var lensY = 0.5
     var credits = false
     var showNote = false
     var annotating: LotPhoto?
@@ -87,6 +82,8 @@ struct ComparisonPane: View {
     }
 
     func choose(_ next: LotLayer) {
+        split = 0.5
+        lensY = 0.5
         layer = next
         frames = plan.map { [$0] } ?? site.frames(next).sorted { $0.year < $1.year }
         let pair = layer == .street ? site.photographicPair() : nil
@@ -114,7 +111,6 @@ struct ComparisonPane: View {
         first = last
         last = old
     }
-    func toggleBlend() { blend.toggle() }
     func openCredits() { credits = true }
     func editNote(_ frame: LotPhoto) { annotating = frame; showNote = true }
     func toggleImmersive() { immersive.toggle() }
@@ -126,6 +122,7 @@ struct ComparisonPane: View {
 
 struct LotViewer: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(LotNotebook.self) private var book
     @State private var model: LightTableModel
 
@@ -134,7 +131,7 @@ struct LotViewer: View {
     var body: some View {
         @Bindable var model = model
         GeometryReader { proxy in
-            VStack(spacing: 14) {
+            VStack(spacing: Gap.s14) {
                 if !model.immersive {
                     header()
                     if model.activeLayers().count > 1 { layerSwitch() }
@@ -147,7 +144,7 @@ struct LotViewer: View {
                     }
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.vertical, model.immersive ? 0 : 10)
+                .padding(.vertical, model.immersive ? 0 : Gap.s10)
         }.background(Ink.shade.ignoresSafeArea())
             .sheet(isPresented: $model.credits) { creditSheet() }
             .sheet(isPresented: $model.showNote) {
@@ -157,12 +154,14 @@ struct LotViewer: View {
     }
 
     private func header() -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Datum.gutter) {
             RoundKey(title: "Close", icon: "xmark", action: close)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Gap.s2) {
                 Text(model.comparing ? "Compare" : model.plan == nil ? "Image viewer" : "Floor plan")
                     .eyebrow(tint: Ink.orange)
-                Text(model.site.name).font(.headline).lineLimit(2).minimumScaleFactor(0.78)
+                if !typeSize.isAccessibilitySize {
+                    Text(model.site.name).font(ArchiveType.headline).lineLimit(2).minimumScaleFactor(0.78)
+                }
             }
             Spacer(minLength: 0)
             RoundKey(title: "Image details and credits", icon: "info", action: model.openCredits)
@@ -179,11 +178,11 @@ struct LotViewer: View {
         ZoomSheet(photo: photo).id(photo.file).overlay(alignment: .topTrailing) {
             RoundKey(title: model.immersive ? "Exit full screen" : "Full screen",
                      icon: model.immersive ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
-                     overlay: true, action: model.toggleImmersive).padding(12)
+                     overlay: true, action: model.toggleImmersive).padding(Datum.gutter)
         }
         if !model.immersive {
             ScrollView {
-                VStack(spacing: 12) {
+                VStack(spacing: Datum.gutter) {
                     photoDetails(photo)
                     if model.canCompare() { thumbnails(photo) }
                     photoActions(photo)
@@ -193,25 +192,26 @@ struct LotViewer: View {
     }
 
     private func photoDetails(_ photo: LotPhoto) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: Gap.s5) {
+            if typeSize.isAccessibilitySize { Text(model.site.name).font(ArchiveType.headline) }
             HStack {
                 Text(photo.yearLabel()).eyebrow(tint: Ink.orange)
                 Spacer()
                 Text(model.imageNumber()).eyebrow()
             }
-            Text(photo.caption).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            Text(photo.caption).font(ArchiveType.secondary).fixedSize(horizontal: false, vertical: true)
         }.insets()
     }
 
     private func thumbnails(_ photo: LotPhoto) -> some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal) {
-                LazyHStack(spacing: 8) {
+                LazyHStack(spacing: Gap.s8) {
                     ForEach(model.frames) { item in
                         Button { model.setFirst(item) } label: {
                             LotImage(file: item.file, pixels: 240).frame(width: 76, height: 57)
-                                .clipShape(.rect(cornerRadius: 9))
-                                .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(item == photo ? Ink.orange : Ink.clear, lineWidth: 3))
+                                .clipShape(.rect(cornerRadius: Corner.r9))
+                                .overlay(RoundedRectangle(cornerRadius: Corner.r9).strokeBorder(item == photo ? Ink.orange : Ink.clear, lineWidth: 3))
                         }.accessibilityLabel(item.accessibleTitle()).id(item.file)
                     }
                 }.insets()
@@ -222,13 +222,13 @@ struct LotViewer: View {
 
     private func photoActions(_ photo: LotPhoto) -> some View {
         let saved = book.hasFrame(photo.file)
-        return HStack(spacing: 13) {
+        return HStack(spacing: Gap.s13) {
             if model.canCompare() {
                 Button(action: model.toggleComparison) {
                     Label("Compare", systemImage: "rectangle.split.2x1")
                 }.buttonStyle(LotPrimaryStyle())
             } else {
-                Text("Pinch or double-tap to zoom").font(.footnote).foregroundStyle(Ink.muted)
+                Text("Pinch or double-tap to zoom").font(ArchiveType.detail).foregroundStyle(Ink.muted)
                 Spacer()
             }
             RoundKey(title: saved ? "Remove image bookmark" : "Save image to library",
@@ -240,7 +240,7 @@ struct LotViewer: View {
     private func creditSheet() -> some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: Gap.s16) {
                     if let first = model.first { CreditPlate(photo: first) }
                     if model.comparing, let last = model.last { CreditPlate(photo: last) }
                 }.insets().padding(.vertical)
@@ -257,44 +257,35 @@ private struct PhotoComparison: View {
     let first: LotPhoto
     let last: LotPhoto
     let size: CGSize
-    @State private var split = 0.5
 
     var body: some View {
-        ComparisonPane(first: first, last: last, split: $split, blend: model.blend, pixels: 1600)
+        @Bindable var model = model
+        ComparisonPane(first: first, last: last, split: $model.split, pixels: 1600,
+                       lensY: $model.lensY, mode: model.mode)
             .frame(height: imageHeight(size)).clipped()
-            .onChange(of: model.layer) { split = 0.5 }
-            .onChange(of: model.blend) { split = 0.5 }
+        StudyModes(options: RevealMode.allCases, selection: $model.mode) { $0.rawValue }.insets()
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Datum.gutter) {
                 FrameChoices(model: model, first: first, last: last)
-                if model.blend {
-                    BlendSlider(split: $split)
+                if model.mode == .blend {
+                    BlendSlider(split: $model.split)
                 } else {
-                    Text("Drag the line to compare \(model.layer == .street ? "cropped views" : "the same area").")
-                        .foregroundStyle(Ink.muted).font(.footnote)
+                    Text(model.mode.hint)
+                        .foregroundStyle(Ink.muted).font(ArchiveType.detail)
                 }
-                modeBar()
+                Button(action: model.toggleComparison) {
+                    Label("View photo", systemImage: "photo")
+                        .font(ArchiveType.emphasis).frame(maxWidth: .infinity, minHeight: Datum.rowHeight).plate()
+                }.foregroundStyle(Ink.orange).buttonStyle(LotPress())
             }.insets()
         }.scrollBounceBehavior(.basedOnSize)
     }
 
     private func imageHeight(_ size: CGSize) -> CGFloat {
-        let spaceForTools: CGFloat = model.blend ? 406 : 376
-        let available = max(204, size.height - spaceForTools)
+        // Keep the aspect-fill crop and gesture position aligned across all masks.
+        // Reserve room for the slider even when the current mode uses a short hint.
+        let available = max(204, size.height - 430)
         return min(size.width, size.height * 0.50, available)
-    }
-
-    private func modeBar() -> some View {
-        HStack(spacing: 10) {
-            Button(action: model.toggleBlend) {
-                Label(model.blend ? "Divider" : "Blend", systemImage: model.blend ? "rectangle.split.2x1" : "square.stack.3d.up")
-                    .frame(maxWidth: .infinity, minHeight: 50).plate()
-            }
-            Button(action: model.toggleComparison) {
-                Label("View photo", systemImage: "photo")
-                    .frame(maxWidth: .infinity, minHeight: 50).plate()
-            }
-        }.font(.subheadline.bold()).foregroundStyle(Ink.orange).buttonStyle(LotPress())
     }
 }
 
@@ -307,15 +298,21 @@ private struct BlendSlider: View {
 }
 
 private struct FrameChoices: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let model: LightTableModel
     let first: LotPhoto
     let last: LotPhoto
 
     var body: some View {
-        HStack(alignment: .top) {
+        let stack = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Datum.gutter))
+            : AnyLayout(HStackLayout(alignment: .top))
+        stack {
             frameMenu(first, leading: true)
-            RoundKey(title: "Swap images", icon: "arrow.left.arrow.right", action: model.swap).padding(.top, 21)
+            RoundKey(title: "Swap images", icon: "arrow.left.arrow.right", action: model.swap)
+                .padding(.top, typeSize.isAccessibilitySize ? 0 : Gap.s21)
             frameMenu(last, leading: false)
+            if typeSize.isAccessibilitySize { Text(model.site.name).font(ArchiveType.headline) }
         }
     }
 
@@ -328,15 +325,19 @@ private struct FrameChoices: View {
                 }
             }
         } label: {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: Gap.s6) {
                 HStack {
-                    Text(photo.yearLabel()).font(.headline.monospacedDigit())
+                    Text(photo.yearLabel()).font(ArchiveType.numericHeading).lineLimit(1).minimumScaleFactor(0.8)
                     Spacer()
-                    Image(systemName: "chevron.down").font(.caption.bold())
+                    Image(systemName: "chevron.down").font(ArchiveType.captionBold)
                 }.foregroundStyle(leading ? Ink.orange : Ink.text)
-                Text(photo.caption).font(.footnote).foregroundStyle(Ink.muted)
-                    .lineLimit(4, reservesSpace: true).minimumScaleFactor(0.82)
-            }.frame(maxWidth: .infinity).multilineTextAlignment(.leading).padding(12).plate(radius: 13)
+                let caption = Text(photo.caption).font(ArchiveType.detail).foregroundStyle(Ink.muted)
+                if typeSize.isAccessibilitySize {
+                    caption.fixedSize(horizontal: false, vertical: true)
+                } else {
+                    caption.lineLimit(4, reservesSpace: true).minimumScaleFactor(0.82)
+                }
+            }.frame(maxWidth: .infinity).multilineTextAlignment(.leading).padding(Datum.gutter).plate(radius: Corner.r13)
         }.accessibilityLabel("Choose \(leading ? "left" : "right") image, \(photo.accessibleTitle())")
     }
 

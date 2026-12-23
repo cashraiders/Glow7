@@ -70,13 +70,8 @@ struct ArchiveFilter: Equatable {
 
 @Observable final class ExploreModel {
     var filter = ArchiveFilter()
-    var feature = 0
     var searching = false
     var filtering = false
-
-    func spotlights(in archive: LotArchive) -> [LotSite] {
-        archive.records(["central", "randall", "packard", "kings", "domino"])
-    }
 
     func results(_ archive: LotArchive, _ book: LotNotebook) -> [LotSite] {
         let selection = filter.apply(archive.sites, book: book)
@@ -113,11 +108,11 @@ struct ArchiveRefiner: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: Datum.inset) {
                     sortOptions()
                     locationOptions()
                     switches()
-                }.insets().padding(.vertical, 16)
+                }.insets().padding(.vertical, Gap.s16)
             }.lotSurface()
                 .navigationTitle("Refine archive")
                 .toolbar { controls() }
@@ -155,23 +150,23 @@ struct ArchiveRefiner: View {
                     Text("All regions").tag(nil as String?)
                     ForEach(regions(), id: \.self) { item in Text(item).tag(Optional(item)) }
                 }
-            }.pickerStyle(.menu).padding(14).plate()
+            }.pickerStyle(.menu).padding(Gap.s14).plate()
         }
     }
     private func regions() -> [String] {
         Set(archive.sites.map(\.state).filter { !$0.isEmpty }).sorted()
     }
     private func switches() -> some View {
-        VStack(spacing: 15) {
+        VStack(spacing: Gap.s15) {
             Toggle("Original floor plans", isOn: $draft.plans)
             Toggle("Bookmarked sites", isOn: $draft.saved)
             Toggle("My sites only", isOn: $draft.user)
-        }.padding(16).plate()
+        }.padding(Gap.s16).plate()
     }
     private func confirmButton() -> some View {
         let count = draft.count(archive.sites, book: book)
         return Button(count == 1 ? "Show 1 site" : "Show \(count) sites", action: confirm)
-            .buttonStyle(LotPrimaryStyle()).insets().padding(.vertical, 10).background(Ink.night)
+            .buttonStyle(LotPrimaryStyle()).insets().padding(.vertical, Gap.s10).background(Ink.night)
     }
     private func reset() { draft.clearRules() }
     private func cancel() { dismiss() }

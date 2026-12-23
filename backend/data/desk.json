@@ -1,0 +1,202 @@
+{
+  "collections": [
+    {
+      "id": "detroit-afterhours",
+      "title": "Detroit after-hours",
+      "summary": "Station, theatre and factory records that still shape the same city.",
+      "siteIds": ["central", "michigan", "packard", "northland"]
+    },
+    {
+      "id": "brooklyn-return",
+      "title": "Brooklyn return",
+      "summary": "A cinema and a refinery that came back under new uses.",
+      "siteIds": ["kings", "domino"]
+    },
+    {
+      "id": "mall-endings",
+      "title": "Mall endings",
+      "summary": "Three shopping centres with demolished, partial and cleared outcomes.",
+      "siteIds": ["randall", "northland", "metrocenter"]
+    },
+    {
+      "id": "closed-spectacle",
+      "title": "Closed spectacle",
+      "summary": "Large public rooms whose first audiences have already left.",
+      "siteIds": ["central", "astrodome", "michigan"]
+    },
+    {
+      "id": "industrial-span",
+      "title": "Long industrial spans",
+      "summary": "Factories with openings before 1910 and long working lives.",
+      "siteIds": ["packard", "domino"]
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alert-access",
+      "level": "caution",
+      "title": "Treat every site as potentially restricted",
+      "detail": "Photographs in the archive do not grant access. Stay on public ground unless a current operator has opened the building."
+    },
+    {
+      "id": "alert-randall",
+      "level": "survey",
+      "title": "Randall Park is best read from above",
+      "detail": "Street frames alone will not recover the mall X. Pair a current aerial with the 2011 view before writing a site note."
+    },
+    {
+      "id": "alert-packard",
+      "level": "field",
+      "title": "Packard remains a partial plant",
+      "detail": "Record surviving bays, open weather and streets that now cut the former footprint. Do not enter sealed structures."
+    },
+    {
+      "id": "alert-metrocenter",
+      "level": "survey",
+      "title": "Metrocenter after clearance",
+      "detail": "Look for the former ring road, leftover pads and transit traces. A cleared site is still an archive record."
+    },
+    {
+      "id": "alert-astrodome",
+      "level": "status",
+      "title": "Astrodome is closed even if the shell remains",
+      "detail": "Keep the closure year on the timeline. Structure survival is not the same as public use."
+    }
+  ],
+  "briefs": [
+    {
+      "siteId": "central",
+      "focus": "Match the waiting-room arches to the restored hall.",
+      "caution": "The station is an active campus. Use public rooms only.",
+      "lookFor": ["arch rhythm", "window light", "which rooms stay behind glass"],
+      "questions": ["Which 2009 detail survived restoration?", "What public path is open today?"]
+    },
+    {
+      "siteId": "randall",
+      "focus": "Recover the original X from aerial pairs.",
+      "caution": "The mall is demolished. Do not treat later roofs as the original plan.",
+      "lookFor": ["X footprint", "parking rows", "new buildings that ignore the grid"],
+      "questions": ["Where did the anchors sit?", "Which road still follows the old ring?"]
+    },
+    {
+      "siteId": "packard",
+      "focus": "Read the remaining plant edge before any interior story.",
+      "caution": "Partial factories can be unstable. Observe from public streets.",
+      "lookFor": ["standing bays", "open weather", "streets through the footprint"],
+      "questions": ["Which block is oldest in the photo set?", "What still follows the plant grid?"]
+    },
+    {
+      "siteId": "kings",
+      "focus": "Compare the restored entrance with the 2015 street frame.",
+      "caution": "The theatre is working again. Ticketed access is not required for a facade reading.",
+      "lookFor": ["marquee lettering", "lobby access", "ticket-era details"],
+      "questions": ["What survived the first closure?", "How does the street read now?"]
+    },
+    {
+      "siteId": "metrocenter",
+      "focus": "Prove the cleared mall through roads, pads and satellite years.",
+      "caution": "The site is redeveloped. Stay on public sidewalks.",
+      "lookFor": ["ring road", "leftover signs", "transit stops"],
+      "questions": ["Which satellite year shows the last roofs?", "What street pattern remains?"]
+    },
+    {
+      "siteId": "domino",
+      "focus": "Find the refinery silhouette inside the waterfront campus.",
+      "caution": "The campus is occupied. Use public waterfront paths.",
+      "lookFor": ["chimney line", "dock edge", "reused massing"],
+      "questions": ["Which industrial wall still organizes the site?", "What replaced the working yards?"]
+    },
+    {
+      "siteId": "michigan",
+      "focus": "Read the theatre facade, then look for the later garage use.",
+      "caution": "The building is in later use. Photograph the street elevation first.",
+      "lookFor": ["facade rhythm", "ramps", "clearance bars"],
+      "questions": ["What still reads as a cinema?", "Where does parking enter?"]
+    },
+    {
+      "siteId": "northland",
+      "focus": "Separate remaining courts from missing anchors.",
+      "caution": "Partial malls can mix occupied fragments with sealed wings.",
+      "lookFor": ["open concourse", "gone anchors", "sealed courts"],
+      "questions": ["Which wing still stands?", "What replaced the missing department store?"]
+    },
+    {
+      "siteId": "astrodome",
+      "focus": "Record the dome, ramps and parking ring after closure.",
+      "caution": "The stadium is closed. Exterior reading is enough.",
+      "lookFor": ["dome profile", "ramp geometry", "parking ring"],
+      "questions": ["Which opening-year detail is still visible?", "How does the block still belong to the stadium?"]
+    }
+  ],
+  "methods": [
+    {
+      "id": "photo-pair",
+      "title": "Photo pair",
+      "detail": "Match a current view to a dated archive frame, even if the angle is imperfect."
+    },
+    {
+      "id": "aerial-read",
+      "title": "Aerial reading",
+      "detail": "Use roofs, parking and roads to recover a plan that street photographs hide."
+    },
+    {
+      "id": "satellite-year",
+      "title": "Satellite year",
+      "detail": "Compare orbital frames to confirm demolition, new roofs or surviving shells."
+    },
+    {
+      "id": "status-name",
+      "title": "Name the status",
+      "detail": "Closed, partly standing, demolished or reused. Keep the original closure year even after reuse."
+    },
+    {
+      "id": "one-note",
+      "title": "One factual note",
+      "detail": "Write what remains, what changed and what is still uncertain."
+    }
+  ],
+  "changelog": [
+    {
+      "edition": "Desk edition 05",
+      "date": "2026-12-23",
+      "notes": "Added collections, briefs, watchlist, reports, itineraries, facets and a daily digest for the iOS client."
+    }
+  ],
+  "prompts": [
+    { "id": "prompt-edge", "tag": "Observation", "text": "Describe the site edge before any decoration: streets, fences, walls and later buildings." },
+    { "id": "prompt-pair", "tag": "Observation", "text": "Name one detail that matches a dated photograph and one that does not." },
+    { "id": "prompt-status", "tag": "Source", "text": "State the present status and the year the original use ended." },
+    { "id": "prompt-uncertain", "tag": "Question", "text": "Write one thing the photographs cannot yet prove." },
+    { "id": "prompt-reuse", "tag": "Observation", "text": "If the building is reused, separate surviving fabric from the later identity." },
+    { "id": "prompt-plan", "tag": "Plan", "text": "List the next frame you would need: street, aerial or satellite." }
+  ],
+  "tags": [
+    { "id": "reuse", "label": "Adaptive reuse", "siteIds": ["central", "kings", "domino", "michigan"] },
+    { "id": "demolished", "label": "Cleared or demolished", "siteIds": ["randall", "metrocenter"] },
+    { "id": "partial", "label": "Partial survival", "siteIds": ["packard", "northland"] },
+    { "id": "closed", "label": "Closed shell", "siteIds": ["astrodome"] },
+    { "id": "detroit", "label": "Detroit region", "siteIds": ["central", "michigan", "packard", "northland"] },
+    { "id": "brooklyn", "label": "Brooklyn", "siteIds": ["kings", "domino"] },
+    { "id": "mall", "label": "Shopping centres", "siteIds": ["randall", "metrocenter", "northland"] },
+    { "id": "industry", "label": "Industry", "siteIds": ["packard", "domino"] }
+  ],
+  "reading": [
+    { "id": "read-central", "siteId": "central", "title": "Michigan Central next chapter", "url": "https://michigancentral.com/michigan-central-station-begins-next-chapter/" },
+    { "id": "read-randall", "siteId": "randall", "title": "Randall Park Mall", "url": "https://en.wikipedia.org/wiki/Randall_Park_Mall" },
+    { "id": "read-packard", "siteId": "packard", "title": "Packard Automotive Plant", "url": "https://en.wikipedia.org/wiki/Packard_Automotive_Plant" },
+    { "id": "read-kings", "siteId": "kings", "title": "Kings Theatre", "url": "https://en.wikipedia.org/wiki/Kings_Theatre_(Brooklyn)" },
+    { "id": "read-domino", "siteId": "domino", "title": "Domino Sugar Refinery", "url": "https://en.wikipedia.org/wiki/Domino_Sugar_Refinery" },
+    { "id": "read-astrodome", "siteId": "astrodome", "title": "Houston Astrodome", "url": "https://en.wikipedia.org/wiki/NRG_Astrodome" }
+  ],
+  "surveys": [
+    { "siteId": "central", "condition": "Restored public hall", "access": "Public rooms on the campus", "risk": "low" },
+    { "siteId": "randall", "condition": "Demolished footprint", "access": "Public roads around later development", "risk": "low" },
+    { "siteId": "packard", "condition": "Partial industrial ruin", "access": "Street perimeter only", "risk": "high" },
+    { "siteId": "kings", "condition": "Restored working theatre", "access": "Street and ticketed lobby", "risk": "low" },
+    { "siteId": "metrocenter", "condition": "Cleared and rebuilt", "access": "Public streets", "risk": "low" },
+    { "siteId": "domino", "condition": "Reused waterfront campus", "access": "Public waterfront paths", "risk": "low" },
+    { "siteId": "michigan", "condition": "Theatre reused as garage", "access": "Street elevation and later parking use", "risk": "medium" },
+    { "siteId": "northland", "condition": "Partial mall remnant", "access": "Public edges; interiors may be sealed", "risk": "medium" },
+    { "siteId": "astrodome", "condition": "Closed stadium shell", "access": "Exterior views", "risk": "medium" }
+  ]
+}

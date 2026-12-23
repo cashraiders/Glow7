@@ -11,11 +11,11 @@ struct ChronicleMilestone: View {
     let delete: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: Gap.s7) {
             yearHeader()
             eventCard()
         }
-        .padding(.leading, 32).padding(.bottom, 14)
+        .padding(.leading, Gap.s32).padding(.bottom, Gap.s14)
         .background(alignment: .leading) { rail() }
         .sheet(item: $enlargement) { ChronicleEnlargement(image: $0) }
     }
@@ -34,11 +34,11 @@ struct ChronicleMilestone: View {
                 }
             }
             Image(systemName: item.proposal ? "diamond.fill" : "circle.fill")
-                .font(.system(size: 12, weight: .bold)).foregroundStyle(tone())
+                .font(ArchiveType.smallIconBold).foregroundStyle(tone())
                 .frame(width: 20, height: 20)
                 .background(Ink.night, in: Circle())
                 .overlay(Circle().strokeBorder(tone().opacity(0.5)))
-                .padding(.top, 12)
+                .padding(.top, Datum.gutter)
         }
         .frame(width: 20, alignment: .top).accessibilityHidden(true)
     }
@@ -49,8 +49,8 @@ struct ChronicleMilestone: View {
     }
 
     private func yearHeader() -> some View {
-        HStack(spacing: 10) {
-            Text(String(item.year)).font(.system(.title2, design: .monospaced, weight: .bold))
+        HStack(spacing: Gap.s10) {
+            Text(String(item.year)).font(ArchiveType.numericTitle)
                 .foregroundStyle(tone()).accessibilityAddTraits(.isHeader)
             Text(item.label()).compactBadge(tint: item.citation == nil ? Ink.mint : Ink.blue)
             Spacer(minLength: 0)
@@ -63,8 +63,8 @@ struct ChronicleMilestone: View {
             Button("Edit event", systemImage: "pencil", action: edit)
             Button("Remove event", systemImage: "trash", role: .destructive, action: delete)
         } label: {
-            Image(systemName: "ellipsis").font(.headline.weight(.bold)).foregroundStyle(Ink.muted)
-                .frame(width: 44, height: 44).contentShape(Rectangle())
+            Image(systemName: "ellipsis").font(ArchiveType.headlineBold).foregroundStyle(Ink.muted)
+                .frame(width: Datum.minimumTarget, height: Datum.minimumTarget).contentShape(Rectangle())
         }
         .accessibilityLabel("Actions for \(item.title)")
     }
@@ -72,16 +72,16 @@ struct ChronicleMilestone: View {
     private func eventCard() -> some View {
         VStack(alignment: .leading, spacing: 0) {
             if let photo = item.photo { photograph(photo) }
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Gap.s8) {
                 siteAttribution()
-                Text(item.title).font(.title3.bold()).tracking(-0.2)
+                Text(item.title).font(ArchiveType.panelTitle).tracking(LetterSpacing.milestone)
                 if !item.note.isEmpty {
-                    Text(item.note).font(.subheadline).foregroundStyle(Ink.text.opacity(0.89))
-                        .lineSpacing(3).textSelection(.enabled)
+                    Text(item.note).font(ArchiveType.secondary).foregroundStyle(Ink.text.opacity(0.89))
+                        .lineSpacing(Gap.s3).textSelection(.enabled)
                 }
                 if !item.references().isEmpty || item.hasEdits() { references() }
             }
-            .padding(15)
+            .padding(Gap.s15)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .plate().clipShape(.rect(cornerRadius: Datum.radius))
@@ -90,15 +90,15 @@ struct ChronicleMilestone: View {
     @ViewBuilder private func siteAttribution() -> some View {
         if let site = item.linkedSite(in: archive) {
             NavigationLink(value: LotRoute.record(site.id)) {
-                HStack(spacing: 5) {
+                HStack(spacing: Gap.s5) {
                     Text(site.name)
-                    Image(systemName: "arrow.up.right").font(.caption2.weight(.bold))
+                    Image(systemName: "arrow.up.right").font(ArchiveType.credit)
                 }
-                .font(.footnote.weight(.semibold)).foregroundStyle(Ink.blue)
-                .padding(.vertical, 4)
+                .font(ArchiveType.detailStrong).foregroundStyle(Ink.blue)
+                .padding(.vertical, Gap.s4)
             }.accessibilityHint("Open site history")
         } else if let name = item.siteName {
-            Text(name).font(.footnote.weight(.medium)).foregroundStyle(Ink.muted)
+            Text(name).font(ArchiveType.detailMedium).foregroundStyle(Ink.muted)
         }
     }
 
@@ -113,31 +113,31 @@ struct ChronicleMilestone: View {
             .buttonStyle(LotPress()).accessibilityLabel("View image, \(photo.accessibleTitle())")
         } else {
             Label("Linked image was removed", systemImage: "photo")
-                .font(.footnote).foregroundStyle(Ink.muted)
-                .padding([.top, .horizontal], 15)
+                .font(ArchiveType.detail).foregroundStyle(Ink.muted)
+                .padding([.top, .horizontal], Gap.s15)
         }
     }
 
     private func photoFooter(_ photo: LotPhoto) -> some View {
         HStack {
             Text("Image · \(photo.yearLabel())")
-                .font(Datum.label).padding(.horizontal, 9).padding(.vertical, 6)
-                .background(Ink.shade.opacity(0.8), in: .rect(cornerRadius: 7))
+                .font(Datum.label).padding(.horizontal, Gap.s9).padding(.vertical, Gap.s6)
+                .background(Ink.shade.opacity(0.8), in: .rect(cornerRadius: Corner.r7))
             Spacer()
             Image(systemName: "arrow.up.left.and.arrow.down.right")
-                .font(.footnote.bold()).padding(8)
+                .font(ArchiveType.detailBold).padding(Gap.s8)
                 .background(Ink.shade.opacity(0.8), in: Circle())
-        }.foregroundStyle(Ink.text).padding(10)
+        }.foregroundStyle(Ink.text).padding(Gap.s10)
     }
 
     private func references() -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Divider().overlay(Ink.rule).padding(.top, 4)
+            Divider().overlay(Ink.rule).padding(.top, Gap.s4)
             DisclosureGroup(isExpanded: $showingReferences) {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Gap.s8) {
                     if let origin = item.citation, item.hasEdits() { original(origin) }
                     if let photo = item.photo {
-                        Text(photo.chronicleDescription()).font(.footnote).foregroundStyle(Ink.muted)
+                        Text(photo.chronicleDescription()).font(ArchiveType.detail).foregroundStyle(Ink.muted)
                     }
                     let links = item.references()
                     ForEach(links.indices, id: \.self) { index in
@@ -147,17 +147,17 @@ struct ChronicleMilestone: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             } label: {
                 Text(item.hasEdits() ? "Original & sources" : "Sources")
-                    .font(.footnote.weight(.semibold)).foregroundStyle(Ink.muted)
-                    .padding(.top, 6)
+                    .font(ArchiveType.detailStrong).foregroundStyle(Ink.muted)
+                    .padding(.top, Gap.s6)
             }
         }
     }
 
     private func original(_ source: ChronicleCitation) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("\(String(source.year)) · \(source.title)").font(.footnote.bold())
-            Text(source.detail).font(.footnote).foregroundStyle(Ink.muted)
-        }.padding(.top, 4)
+        VStack(alignment: .leading, spacing: Gap.s6) {
+            Text("\(String(source.year)) · \(source.title)").font(ArchiveType.detailBold)
+            Text(source.detail).font(ArchiveType.detail).foregroundStyle(Ink.muted)
+        }.padding(.top, Gap.s4)
     }
 
     private func sourceName(_ url: URL, index: Int) -> String {
@@ -169,8 +169,8 @@ struct ChronicleMilestone: View {
     private func source(_ url: URL, index: Int) -> some View {
         ArchiveLink(destination: url) {
             Label(sourceName(url, index: index), systemImage: "arrow.up.right.square")
-                .font(.footnote.weight(.semibold)).lineLimit(2)
-                .padding(.vertical, 5)
+                .font(ArchiveType.detailStrong).lineLimit(2)
+                .padding(.vertical, Gap.s5)
         }
     }
 }
@@ -182,13 +182,13 @@ private struct ChronicleEnlargement: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: Gap.s18) {
                     LotImage(file: image.file, pixels: 1800, fit: true)
                         .containerRelativeFrame(.vertical) { height, _ in max(240, height * 0.6) }
                         .background(Ink.shade).clipShape(.rect(cornerRadius: Datum.radius))
                     photoCaption()
                     links()
-                }.insets().padding(.vertical, 18)
+                }.insets().padding(.vertical, Gap.s18)
             }
             .lotSurface().navigationTitle("Linked image")
             .toolbar {
@@ -198,11 +198,11 @@ private struct ChronicleEnlargement: View {
     }
 
     private func photoCaption() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Gap.s8) {
             Text(image.yearLabel()).eyebrow(tint: Ink.orange)
             Text(image.caption).font(Datum.heading)
             if !image.chronicleCredit().isEmpty {
-                Text(image.chronicleCredit()).font(.subheadline).foregroundStyle(Ink.muted)
+                Text(image.chronicleCredit()).font(ArchiveType.secondary).foregroundStyle(Ink.muted)
             }
         }
     }

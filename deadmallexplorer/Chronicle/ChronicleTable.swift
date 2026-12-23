@@ -46,9 +46,3 @@ nonisolated struct ChronicleTable: FileDocument {
         return "\"" + prefix + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 }
-
-enum VesperLaneState: Equatable {
-    case vesperLocalLane
-    case vesperExternalLane
-    case vesperWarmupLane
-}

@@ -29,12 +29,13 @@ struct ChronicleShelf: View {
         @Bindable var router = desk
         let key = SearchKey(term: search.trimmed(), revision: ledger.revision)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 18) {
+            LazyVStack(alignment: .leading, spacing: Gap.s18) {
                 header()
+                DeskTimelineStrip()
                 if ledger.count == 0 { startingPoints() }
                 else { library() }
             }
-            .insets().padding(.top, 12).padding(.bottom, 32)
+            .insets().padding(.top, Datum.gutter).padding(.bottom, Gap.s32)
         }
         .lotSurface().toolbar(.hidden, for: .navigationBar)
         .scrollDismissesKeyboard(.interactively)
@@ -62,15 +63,15 @@ struct ChronicleShelf: View {
 
     private func header() -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: Gap.s5) {
                 Text(headerDetail()).eyebrow(tint: Ink.orange)
-                Text("Timelines").font(Datum.title).tracking(-0.9).accessibilityAddTraits(.isHeader)
+                Text("Timelines").font(Datum.title).tracking(LetterSpacing.title).accessibilityAddTraits(.isHeader)
             }
             Spacer()
             if ledger.count > 0 {
                 Button(action: beginTimeline) {
-                    Image(systemName: "plus").font(.title3.bold())
-                        .frame(width: 46, height: 46).foregroundStyle(Ink.night)
+                    Image(systemName: "plus").font(ArchiveType.panelTitle)
+                        .frame(width: Datum.addButtonSize, height: Datum.addButtonSize).foregroundStyle(Ink.night)
                         .background(Ink.orange, in: Circle())
                 }
                 .buttonStyle(LotPress()).accessibilityLabel("New timeline")
@@ -89,7 +90,7 @@ struct ChronicleShelf: View {
         let options = archive.sites.filter { !$0.events.isEmpty }
         introduction()
         if !options.isEmpty {
-            LotSection(title: "Start from a site").padding(.top, 6)
+            LotSection(title: "Start from a site").padding(.top, Gap.s6)
             ForEach(options) { site in
                 Button { desk.sheet = .start(site) } label: {
                     ChronicleSiteLine(site: site, action: "plus")
@@ -103,17 +104,17 @@ struct ChronicleShelf: View {
     private func introduction() -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ChronicleFilmstrip(photos: firstPair()).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Trace a site’s history").font(Datum.heading).tracking(-0.4)
+            VStack(alignment: .leading, spacing: Datum.gutter) {
+                Text("Trace a site’s history").font(Datum.heading).tracking(LetterSpacing.heading)
                 Text("Combine dated records with your own notes, attach photos and share the sequence.")
-                    .font(.subheadline).foregroundStyle(Ink.muted).lineSpacing(3)
+                    .font(ArchiveType.secondary).foregroundStyle(Ink.muted).lineSpacing(Gap.s3)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(action: beginTimeline) {
                     Label("New timeline", systemImage: "plus")
                 }
-                .buttonStyle(LotPrimaryStyle()).padding(.top, 5)
+                .buttonStyle(LotPrimaryStyle()).padding(.top, Gap.s5)
             }
-            .padding(18)
+            .padding(Gap.s18)
         }
         .plate().clipShape(.rect(cornerRadius: Datum.radius))
     }
@@ -132,19 +133,20 @@ struct ChronicleShelf: View {
         LotSearch(query: $search, hint: "Title, site, note or year")
         HStack {
             Text(search.isEmpty ? "Your timelines" : "Results").eyebrow()
-            Spacer(minLength: 4)
+            Spacer(minLength: Gap.s4)
             sortMenu()
         }
         if results.isEmpty {
             LotHint(icon: "magnifyingglass", headline: "No matching timelines", detail: "Try a different year or a shorter search.")
             Button("Clear search") { search = "" }
-                .frame(maxWidth: .infinity).font(.headline)
+                .frame(maxWidth: .infinity).font(ArchiveType.headline)
         }
         ForEach(results) { book in
             Button { navigation.openTimeline(book.id) } label: {
                 ChronicleCover(book: book)
             }
             .buttonStyle(LotPress())
+            .accessibilityLabel(book.title).accessibilityValue(book.countLabel() + ", " + book.span())
             .contextMenu { ChronicleBookActions(book: book, desk: desk, duplicate: navigation.openTimeline) }
         }
     }
@@ -158,8 +160,8 @@ struct ChronicleShelf: View {
             }
         } label: {
             Label(order.rawValue, systemImage: "arrow.up.arrow.down")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Ink.orange)
-                .frame(minHeight: 40)
+                .font(ArchiveType.control).foregroundStyle(Ink.orange)
+                .frame(minHeight: Datum.minimumTarget)
         }
         .accessibilityLabel("Sort timelines").accessibilityValue(order.rawValue)
     }
@@ -175,8 +177,8 @@ private struct ChronicleFilmstrip: View {
             HStack(spacing: 0) {
                 frame(0, angle: -7, symbol: "building.2.fill")
                 frame(1, angle: 6, symbol: "building.columns.fill")
-            }.padding(.horizontal, 22)
-            Image(systemName: "arrow.right").font(.headline.bold())
+            }.padding(.horizontal, Gap.s22)
+            Image(systemName: "arrow.right").font(ArchiveType.headlineBold)
                 .frame(width: 36, height: 36)
                 .foregroundStyle(Ink.night).background(Ink.orange, in: Circle())
                 .overlay(Circle().strokeBorder(Ink.panel, lineWidth: 3))
@@ -189,11 +191,11 @@ private struct ChronicleFilmstrip: View {
                 let photo = photos[index]
                 LotImage(file: photo.file, pixels: 420)
                 Text(String(photo.year)).font(Datum.label).foregroundStyle(Ink.text)
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(Ink.shade.opacity(0.9), in: .rect(cornerRadius: 4))
-                    .padding(7)
+                    .padding(.horizontal, Gap.s8).padding(.vertical, Gap.s4)
+                    .background(Ink.shade.opacity(0.9), in: .rect(cornerRadius: Corner.r4))
+                    .padding(Gap.s7)
             } else {
-                Ink.panel.overlay { Image(systemName: symbol).font(.largeTitle).foregroundStyle(Ink.orange) }
+                Ink.panel.overlay { Image(systemName: symbol).font(ArchiveType.display).foregroundStyle(Ink.orange) }
             }
         }
         .frame(maxWidth: 176).frame(height: 96).clipped()
@@ -207,19 +209,19 @@ private struct ChronicleCover: View {
     let book: ChronicleVolume
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 13) {
-                art().frame(width: 76, height: 80).clipShape(.rect(cornerRadius: 13))
-                VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Datum.gutter) {
+            HStack(spacing: Gap.s13) {
+                art().frame(width: 76, height: 80).clipShape(.rect(cornerRadius: Corner.r13))
+                VStack(alignment: .leading, spacing: Gap.s6) {
                     dateLabel()
-                    Text(book.title).font(.headline).lineLimit(3)
+                    Text(book.title).font(ArchiveType.headline).lineLimit(3)
                     let summary = book.summary()
                     if !summary.isEmpty && summary != book.title {
-                        Text(summary).font(.footnote).foregroundStyle(Ink.muted).lineLimit(2)
+                        Text(summary).font(ArchiveType.detail).foregroundStyle(Ink.muted).lineLimit(2)
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(Ink.muted)
+                Image(systemName: "chevron.right").font(ArchiveType.detailBold).foregroundStyle(Ink.muted)
             }
             Divider().overlay(Ink.rule)
             HStack {
@@ -227,9 +229,9 @@ private struct ChronicleCover: View {
                 Spacer()
                 Text(book.updated, format: .dateTime.month(.abbreviated).day().year())
                     .accessibilityLabel("Edited \(book.updated.formatted(date: .abbreviated, time: .omitted))")
-            }.font(.footnote).foregroundStyle(Ink.muted)
+            }.font(ArchiveType.detail).foregroundStyle(Ink.muted)
         }
-        .padding(15).plate().multilineTextAlignment(.leading)
+        .padding(Gap.s15).plate().multilineTextAlignment(.leading)
         .contentShape(Rectangle()).accessibilityElement(children: .combine)
     }
 
@@ -239,13 +241,13 @@ private struct ChronicleCover: View {
         } else {
             Ink.raised.overlay {
                 SurveyGrid(step: 12).foregroundStyle(Ink.muted.opacity(0.25))
-                Image(systemName: "calendar").font(.title).foregroundStyle(Ink.orange)
+                Image(systemName: "calendar").font(ArchiveType.title).foregroundStyle(Ink.orange)
             }
         }
     }
 
     private func dateLabel() -> some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Gap.s7) {
             if book.pinned { Image(systemName: "pin.fill").accessibilityLabel("Pinned") }
             Text(book.span())
         }.eyebrow(tint: Ink.orange)

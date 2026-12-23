@@ -6,7 +6,7 @@ struct LotNotes: View {
     let site: LotSite
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: Gap.s16) {
                 Text(site.name).font(Datum.heading)
                 if notes().isEmpty {
                     LotHint(icon: "pencil.and.list.clipboard", headline: "What did you notice?",
@@ -14,7 +14,7 @@ struct LotNotes: View {
                 }
                 ForEach(notes()) { item in MemoCard(note: item, site: site) }
                 Button("New note", action: add).buttonStyle(LotPrimaryStyle())
-            }.insets().padding(.vertical, 16)
+            }.insets().padding(.vertical, Gap.s16)
         }.lotSurface().navigationTitle("Site notes")
             .toolbar { if !notes().isEmpty { ShareLink(item: export()) } }
     }
@@ -34,23 +34,23 @@ struct MemoCard: View {
     var showSite = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Datum.gutter) {
             header()
             if showSite {
                 Button(action: open) {
-                    Label(site.name, systemImage: "building.2").multilineTextAlignment(.leading).font(.headline)
+                    Label(site.name, systemImage: "building.2").multilineTextAlignment(.leading).font(ArchiveType.headline)
                 }
             }
             Button(action: edit) {
-                HStack(alignment: .top, spacing: 13) {
+                HStack(alignment: .top, spacing: Gap.s13) {
                     if let file = note.photo {
-                        LotImage(file: file, pixels: 350).frame(width: 82, height: 85).clipShape(.rect(cornerRadius: 12))
+                        LotImage(file: file, pixels: 350).frame(width: 82, height: 85).clipShape(.rect(cornerRadius: Corner.r12))
                     }
-                    Text(note.text).lineSpacing(3).multilineTextAlignment(.leading)
+                    Text(note.text).lineSpacing(Gap.s3).multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading).lineLimit(6)
                 }.contentShape(Rectangle())
             }.buttonStyle(LotPress())
-        }.padding(16).plate()
+        }.padding(Gap.s16).plate()
             .confirmationDialog("Delete this note?", isPresented: $removing, titleVisibility: .visible) {
                 Button("Delete note", role: .destructive, action: delete)
             }
@@ -59,13 +59,13 @@ struct MemoCard: View {
     private func header() -> some View {
         HStack {
             Text(note.tag).compactBadge()
-            Text(note.modified, style: .date).font(.footnote).foregroundStyle(Ink.muted)
+            Text(note.modified, style: .date).font(ArchiveType.detail).foregroundStyle(Ink.muted)
             Spacer()
             Menu {
                 Button("Edit note", systemImage: "square.and.pencil", action: edit)
                 ShareLink(item: note.export(in: archive)) { Label("Share note", systemImage: "square.and.arrow.up") }
                 Button("Delete note", systemImage: "trash", role: .destructive, action: confirm)
-            } label: { Image(systemName: "ellipsis").frame(width: 32, height: 32) }
+            } label: { Image(systemName: "ellipsis").frame(width: Datum.minimumTarget, height: Datum.minimumTarget) }
                 .accessibilityLabel("Note options")
         }
     }
@@ -77,9 +77,10 @@ struct MemoCard: View {
 
 struct MemoEditor: View {
     @Environment(LotNotebook.self) private var book
+    @Environment(LotDeskStore.self) private var desk
     @Environment(\.dismiss) private var dismiss
-    @FocusState private var focused: Bool
     @State private var draft: LotMemo
+    @State private var saveFailed = false
     private let site: LotSite
     private let original: LotMemo?
     private let tags = ["Observation", "Question", "Source", "Memory", "Plan"]
@@ -93,24 +94,28 @@ struct MemoEditor: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: Gap.s18) {
                     Text(site.name).font(Datum.heading).insets()
                     tagsRow()
                     noteField().insets()
+                    deskPreview().insets()
                     if !attachments().isEmpty { photoStrip() }
-                }.padding(.vertical, 16)
+                }.padding(.vertical, Gap.s16)
             }.scrollDismissesKeyboard(.interactively)
                 .lotSurface().navigationTitle(original == nil ? "New note" : "Edit note")
                 .toolbar { controls() }
+                .safeAreaInset(edge: .bottom, spacing: 0) { EditorKeyboardAction() }
+                .safeAreaInset(edge: .top) {
+                    if saveFailed {
+                        Text("Your note is still a draft. Check device storage and try saving again.")
+                            .font(ArchiveType.detail).foregroundStyle(Ink.red).padding().plate()
+                    }
+                }
         }
     }
     @ToolbarContentBuilder private func controls() -> some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: cancel) }
         ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).disabled(!valid()) }
-        ToolbarItemGroup(placement: .keyboard) {
-            Spacer()
-            Button("Done") { focused = false }
-        }
     }
 
     private func tagsRow() -> some View {
@@ -127,23 +132,23 @@ struct MemoEditor: View {
         }
     }
     private func noteField() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            TextEditor(text: $draft.text).scrollContentBackground(.hidden).focused($focused)
-                .frame(minHeight: 160).padding(10).plate()
+        VStack(alignment: .leading, spacing: Gap.s8) {
+            TextEditor(text: $draft.text).scrollContentBackground(.hidden)
+                .frame(minHeight: 160).padding(Gap.s10).plate()
                 .accessibilityLabel("Note text")
             Text("\(draft.text.count) / 4000").font(Datum.label).foregroundStyle(draft.text.count > 4000 ? Ink.red : Ink.muted)
         }
     }
     private func photoStrip() -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Datum.gutter) {
             HStack {
                 Text("Attached image").eyebrow()
                 Spacer()
-                if draft.photo != nil { Button("Remove", action: detach).font(.subheadline) }
+                if draft.photo != nil { Button("Remove", action: detach).font(ArchiveType.secondary) }
             }.insets()
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
-                    HStack(spacing: 10) {
+                    HStack(spacing: Gap.s10) {
                         ForEach(attachments()) { shot in choice(shot) }
                     }.insets()
                 }.scrollIndicators(.hidden).onAppear {
@@ -156,13 +161,23 @@ struct MemoEditor: View {
         Button { toggle(item) } label: {
             LotImage(file: item.file, pixels: 350).frame(width: 105, height: 85)
                 .overlay(Datum.veil)
-                .overlay(alignment: .bottomLeading) { Text(item.yearLabel()).font(Datum.label).padding(9) }
-                .clipShape(.rect(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(draft.photo == item.file ? Ink.orange : Ink.clear, lineWidth: 3))
+                .overlay(alignment: .bottomLeading) { Text(item.yearLabel()).font(Datum.label).padding(Gap.s9) }
+                .clipShape(.rect(cornerRadius: Corner.r10))
+                .overlay(RoundedRectangle(cornerRadius: Corner.r10).strokeBorder(draft.photo == item.file ? Ink.orange : Ink.clear, lineWidth: 3))
         }.buttonStyle(LotPress()).id(item.file).accessibilityLabel(item.accessibleTitle())
             .accessibilityAddTraits(draft.photo == item.file ? .isSelected : [])
     }
 
+    @ViewBuilder private func deskPreview() -> some View {
+        VStack(alignment: .leading, spacing: Gap.s8) {
+            Button("Preview note") {
+                Task { await desk.preview(note: draft.text) }
+            }.font(ArchiveType.control)
+            if let preview = desk.notePreview {
+                Text("\(preview.words) words · \(preview.preview)").font(ArchiveType.detail).foregroundStyle(Ink.muted)
+            }
+        }
+    }
     private func attachments() -> [LotPhoto] { site.withDrawings() }
     private func toggle(_ photo: LotPhoto) { draft.photo = photo.file == draft.photo ? nil : photo.file }
     private func detach() { draft.photo = nil }
@@ -172,7 +187,7 @@ struct MemoEditor: View {
         guard valid() else { return }
         draft.text = draft.text.trimmed()
         draft.modified = Date()
-        book.store(draft)
+        guard book.store(draft) else { saveFailed = true; return }
         dismiss()
     }
 }

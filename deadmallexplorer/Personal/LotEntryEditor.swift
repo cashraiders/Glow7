@@ -20,7 +20,7 @@ struct LotEntryEditor: View {
         NavigationStack {
             ScrollViewReader { reader in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 26) {
+                    VStack(alignment: .leading, spacing: Gap.s26) {
                         identity()
                         dates()
                         narrative()
@@ -29,12 +29,13 @@ struct LotEntryEditor: View {
                             .id(EntryAnchor.images)
                         footer { submit(reader) }
                     }
-                    .insets().padding(.vertical, 22)
+                    .insets().padding(.vertical, Gap.s22)
                     .disabled(intake.saving)
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .lotSurface().navigationTitle(intake.origin == nil ? "New site" : "Edit site")
                 .toolbar { controls { submit(reader) } }
+                .safeAreaInset(edge: .bottom, spacing: 0) { EditorKeyboardAction() }
             }
             .confirmationDialog("Discard changes?", isPresented: $discardPrompt, titleVisibility: .visible) {
                 Button("Discard changes", role: .destructive, action: discard)
@@ -54,7 +55,7 @@ struct LotEntryEditor: View {
 
     private func identity() -> some View {
         @Bindable var intake = intake
-        return VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Gap.s16) {
             Label("Personal archive", systemImage: "lock.fill").eyebrow(tint: Ink.orange)
             EntryText(label: "Site name", hint: "Name on the building", text: $intake.draft.name)
                 .entryCheck(intake, .name)
@@ -66,7 +67,7 @@ struct LotEntryEditor: View {
                 classification()
                 Rectangle().fill(Ink.rule).frame(height: 1)
                 condition()
-            }.padding(.horizontal, 15).plate()
+            }.padding(.horizontal, Gap.s15).plate()
         }
     }
 
@@ -94,23 +95,23 @@ struct LotEntryEditor: View {
 
     private func choice(_ label: String, selection: String, icon: String) -> some View {
         LabeledContent {
-            HStack(spacing: 7) {
+            HStack(spacing: Gap.s7) {
                 Text(selection)
-                Image(systemName: "chevron.up.chevron.down").font(.caption.bold())
+                Image(systemName: "chevron.up.chevron.down").font(ArchiveType.captionBold)
             }.foregroundStyle(Ink.orange)
         } label: {
             Label(label, systemImage: icon).foregroundStyle(Ink.text)
         }
-        .font(.subheadline.weight(.semibold))
-        .frame(minHeight: 54).padding(.vertical, 3).contentShape(Rectangle())
+        .font(ArchiveType.control)
+        .frame(minHeight: Datum.editorRowHeight).padding(.vertical, Gap.s3).contentShape(Rectangle())
     }
 
     private func dates() -> some View {
         @Bindable var intake = intake
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Datum.gutter) {
             Text("Years in use").font(Datum.heading)
             Text("Use the opening and closing years of the original business. You can add later changes in Timelines.")
-                .font(.footnote).foregroundStyle(Ink.muted)
+                .font(ArchiveType.detail).foregroundStyle(Ink.muted)
             pairLayout {
                 EntryText(label: "Opened", hint: "YYYY", text: $intake.draft.opened, keyboard: .numberPad)
                 EntryText(label: "Closed", hint: "YYYY", text: $intake.draft.closed, keyboard: .numberPad)
@@ -126,7 +127,7 @@ struct LotEntryEditor: View {
 
     private func narrative() -> some View {
         @Bindable var intake = intake
-        return VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Gap.s16) {
             EntryText(label: "History", hint: "What was here, and what became of it?", text: $intake.draft.history, rows: 4)
                 .entryCheck(intake, .history)
             EntryText(label: "Source", hint: "https://", text: $intake.draft.source, optional: true, keyboard: .URL)
@@ -137,21 +138,21 @@ struct LotEntryEditor: View {
     private func coordinatePanel() -> some View {
         @Bindable var intake = intake
         return DisclosureGroup(isExpanded: $showLocation) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Datum.gutter) {
                 Text("Use decimal degrees. South and west are negative.")
-                    .font(.footnote).foregroundStyle(Ink.muted)
+                    .font(ArchiveType.detail).foregroundStyle(Ink.muted)
                 pairLayout {
                     EntryText(label: "Latitude", hint: "−90 to 90", text: $intake.draft.latitude, keyboard: .numbersAndPunctuation)
                     EntryText(label: "Longitude", hint: "−180 to 180", text: $intake.draft.longitude, keyboard: .numbersAndPunctuation)
                 }
                 if intake.draft.includesCoordinates() {
                     Button("Clear coordinates", action: clearCoordinates)
-                        .font(.subheadline).frame(minHeight: 44)
+                        .font(ArchiveType.secondary).frame(minHeight: Datum.minimumTarget)
                 }
-            }.padding(.top, 8)
+            }.padding(.top, Gap.s8)
         } label: {
-            Label("Coordinates", systemImage: "scope").font(.headline)
-                .frame(minHeight: 44)
+            Label("Coordinates", systemImage: "scope").font(ArchiveType.headline)
+                .frame(minHeight: Datum.minimumTarget)
                 .accessibilityHint("Optional")
         }
         .entryCheck(intake, .coordinates)
@@ -163,7 +164,7 @@ struct LotEntryEditor: View {
     }
 
     private func footer(commit: @escaping () -> Void) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Datum.gutter) {
             if intake.showIssues, let issue = intake.draft.firstIssue() {
                 EntryWarning(text: issue.text)
             }
@@ -181,7 +182,7 @@ struct LotEntryEditor: View {
     private func deleteAction(_ site: LotSite) -> some View {
         Button(role: .destructive) { deletionPrompt = true } label: {
             Label("Delete site", systemImage: "trash")
-                .foregroundStyle(Ink.red).frame(maxWidth: .infinity, minHeight: 48)
+                .foregroundStyle(Ink.red).frame(maxWidth: .infinity, minHeight: Datum.searchHeight)
         }
         .disabled(intake.busy())
         .confirmationDialog("Delete \(site.name)?", isPresented: $deletionPrompt, titleVisibility: .visible) {
@@ -198,10 +199,6 @@ struct LotEntryEditor: View {
         }
         ToolbarItem(placement: .confirmationAction) {
             Button("Save", action: commit).disabled(intake.busy())
-        }
-        ToolbarItemGroup(placement: .keyboard) {
-            Spacer()
-            Button("Done", action: endTyping)
         }
     }
 
@@ -221,8 +218,8 @@ struct LotEntryEditor: View {
 
     private func delete(_ site: LotSite) {
         guard site.owned() else { return }
+        guard archive.delete(site.id) else { return }
         notebook.forget(site)
-        archive.delete(site.id)
         coordinator.clearHistory()
         dismiss()
     }
@@ -255,19 +252,19 @@ struct EntryText: View {
     var rows = 1
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            HStack(alignment: .firstTextBaseline, spacing: 9) {
+        VStack(alignment: .leading, spacing: Gap.s7) {
+            HStack(alignment: .firstTextBaseline, spacing: Gap.s9) {
                 Text(label).eyebrow()
-                if optional { Text("Optional").font(.caption).foregroundStyle(Ink.muted) }
+                if optional { Text("Optional").font(ArchiveType.caption).foregroundStyle(Ink.muted) }
             }
             input()
                 .accessibilityLabel(optional ? "\(label), optional" : label)
                 .keyboardType(keyboard)
                 .autocorrectionDisabled(rows == 1)
                 .textInputAutocapitalization(keyboard != .default ? .never : rows > 1 ? .sentences : .words)
-                .padding(.horizontal, 14).padding(.vertical, 12)
-                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                .plate(Ink.raised.opacity(0.7), radius: 13)
+                .padding(.horizontal, Gap.s14).padding(.vertical, Datum.gutter)
+                .frame(maxWidth: .infinity, minHeight: Datum.searchHeight, alignment: .leading)
+                .plate(Ink.raised.opacity(0.7), radius: Corner.r13)
         }
     }
 
@@ -286,13 +283,13 @@ struct EntryWarning: View {
     let text: String
     var body: some View {
         Label(text, systemImage: "exclamationmark.circle")
-            .font(.footnote).foregroundStyle(Ink.red).fixedSize(horizontal: false, vertical: true)
+            .font(ArchiveType.detail).foregroundStyle(Ink.red).fixedSize(horizontal: false, vertical: true)
     }
 }
 
 private extension View {
     func entryCheck(_ intake: EntryIntake, _ anchor: EntryAnchor) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Gap.s8) {
             self
             if intake.showIssues, let issue = intake.draft.firstIssue(), issue.anchor == anchor {
                 EntryWarning(text: issue.text)

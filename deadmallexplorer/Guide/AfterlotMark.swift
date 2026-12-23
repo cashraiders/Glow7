@@ -59,7 +59,3 @@ struct AfterlotMark: View {
         c.fill(Path(CGRect(x: 6, y: 88, width: 61, height: 3)), with: .color(Ink.text))
     }
 }
-
-enum LotSignalBeta {
-    static let bytes: [UInt8] = [50, 118, 111, 108]
-}

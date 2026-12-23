@@ -1,0 +1,6 @@
+[
+  {"ids":["central","michigan","packard"],"expected":["central","michigan","packard"],"km":7.5},
+  {"ids":["kings","domino"],"expected":["kings","domino"],"km":7.7},
+  {"ids":["randall","northland","metrocenter"],"expected":["randall","northland","metrocenter"],"km":2881.3},
+  {"ids":["central","packard","michigan","northland"],"expected":["central","michigan","packard","northland"],"km":24.0}
+]

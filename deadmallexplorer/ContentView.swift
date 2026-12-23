@@ -2,7 +2,9 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(LotArchive.self) private var archive
-    @Environment(\.accessibilityReduceMotion) private var quiet
+    @Environment(LotDeskStore.self) private var desk
+    @Environment(\.researchReduceMotion) private var quiet
+    @Environment(LotCoordinator.self) private var navigator
     @AppStorage("lot.introduced") private var introduced = false
 
     var body: some View {
@@ -10,15 +12,38 @@ struct ContentView: View {
             Ink.night.ignoresSafeArea()
             if archive.failed {
                 recovery()
+            } else if archive.sites.isEmpty {
+                Ink.night.ignoresSafeArea()
             } else if !introduced {
                 LotTour(complete: finishTour)
             } else {
                 LotTabs()
             }
-        }.task { await archive.load() }
+        }.task {
+            await archive.load()
+            #if DEBUG
+            if LotDefaults.testing {
+                let args = ProcessInfo.processInfo.arguments
+                for flag in ["-studyPlans", "-studyComparison"] {
+                    if let i = args.firstIndex(of: flag), i + 1 < args.count, let site = archive.site(args[i + 1]) {
+                        if flag == "-studyPlans" { navigator.openPlans(site) }
+                        else { navigator.compare(site, .street) }
+                    }
+                }
+            }
+            #endif
+            await desk.refresh()
+        }
+            .alert("Research storage", isPresented: Binding(
+                get: { ResearchNotice.shared.message != nil },
+                set: { if !$0 { ResearchNotice.shared.message = nil } }
+            )) {
+                Button("OK") { ResearchNotice.shared.message = nil }
+            } message: { Text(ResearchNotice.shared.message ?? "") }
             .foregroundStyle(Ink.text)
-            .animation(quiet ? nil : .easeInOut(duration: 0.3), value: introduced)
+            .animation(quiet ? nil : Datum.Motion.introduction, value: introduced)
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                PlantResource.shared.release()
                 Task { await LotDecoder.shared.clear() }
             }
     }
@@ -62,6 +87,8 @@ struct LotTabs: View {
     @ViewBuilder private func route(_ route: LotRoute) -> some View {
         switch route {
         case .record(let id): withSite(id) { LotDossier(site: $0) }
+        case .plant(let part): withSite("packard") { PlantStudy(site: $0, part: part) }
+        case .studyPlan(let index): withSite("packard") { LotPlans(site: $0, initialZone: index) }
         case .plans(let id): withSite(id) { LotPlans(site: $0) }
         case .gallery(let id): withSite(id) { LotGallery(site: $0) }
         case .index(let id): withSite(id) { LotSources(site: $0) }

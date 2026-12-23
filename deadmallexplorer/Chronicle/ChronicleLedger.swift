@@ -33,24 +33,39 @@ final class ChronicleLedger {
     private var volumes: [UUID: ChronicleVolume] = [:] {
         didSet { revision &+= 1 }
     }
-    @ObservationIgnored private var saved: [String: Data]
+    private let vault: ResearchVault
+    private var undoStack = [UUID: [ChronicleVolume]]()
+    private var redoStack = [UUID: [ChronicleVolume]]()
+    private let depth = 16
 
-    init(defaults: UserDefaults = .standard) {
+    /// Migrates the original dictionary of binary property lists as a unit.
+    /// A partially readable dictionary is preserved rather than rewritten without its bad entries.
+    init(defaults: UserDefaults, vault: ResearchVault? = nil) {
         self.defaults = defaults
-        saved = defaults.dictionary(forKey: Self.key) as? [String: Data] ?? [:]
-        let decoder = PropertyListDecoder()
-        for (key, data) in saved {
-            if let volume = try? decoder.decode(ChronicleVolume.self, from: data), volume.id.uuidString == key {
-                volumes[volume.id] = volume
+        self.vault = vault ?? LotDefaults.vault
+        let restored = self.vault.read([UUID: ChronicleVolume].self, key: Self.key) {
+            guard defaults.object(forKey: Self.key) != nil else { return nil }
+            guard let legacy = defaults.dictionary(forKey: Self.key) as? [String: Data] else {
+                throw ResearchVault.Failure.invalidDocument
             }
+            var records = [UUID: ChronicleVolume]()
+            for (key, data) in legacy {
+                let item = try PropertyListDecoder().decode(ChronicleVolume.self, from: data)
+                guard item.id.uuidString == key else { throw ResearchVault.Failure.invalidDocument }
+                records[item.id] = item
+            }
+            return records
         }
+        volumes = restored ?? [:]
     }
 
     var count: Int { volumes.count }
 
     func reset() {
         volumes.removeAll()
-        saved.removeAll()
+        undoStack.removeAll()
+        redoStack.removeAll()
+        vault.erase(Self.key)
         defaults.removeObject(forKey: Self.key)
     }
 
@@ -82,9 +97,47 @@ final class ChronicleLedger {
     }
 
     func delete(_ id: UUID) {
-        volumes[id] = nil
-        saved[id.uuidString] = nil
-        defaults.set(saved, forKey: Self.key)
+        var next = volumes
+        next[id] = nil
+        do {
+            try replace(next)
+            undoStack[id] = nil
+            redoStack[id] = nil
+        } catch { vault.report("Unable to delete the timeline. Check device storage.") }
+    }
+
+    private func replace(_ next: [UUID: ChronicleVolume]) throws {
+        try vault.save(next, key: Self.key)
+        defaults.removeObject(forKey: Self.key)
+        volumes = next
+    }
+
+    func canUndo(_ id: UUID) -> Bool { undoStack[id]?.isEmpty == false }
+    func canRedo(_ id: UUID) -> Bool { redoStack[id]?.isEmpty == false }
+
+    /// The history cursor advances only after the new version is durable.
+    func step(_ id: UUID, redo: Bool) throws {
+        guard let current = volumes[id], let target = (redo ? redoStack : undoStack)[id]?.last else { return }
+        var next = volumes
+        next[id] = target
+        try replace(next)
+        if redo {
+            redoStack[id]?.removeLast()
+            undoStack[id, default: []].append(current)
+        } else {
+            undoStack[id]?.removeLast()
+            redoStack[id, default: []].append(current)
+        }
+    }
+
+    /// Existing IDs always win, including local edits made since export.
+    func merge(_ package: TimelinePackage) throws -> Int {
+        try package.validate()
+        var next = volumes
+        for item in package.timelines where next[item.id] == nil { next[item.id] = item }
+        let added = next.count - count
+        if added > 0 { try replace(next) }
+        return added
     }
 
     func togglePin(_ volume: ChronicleVolume) throws {
@@ -140,10 +193,16 @@ final class ChronicleLedger {
     private func persist(_ volume: ChronicleVolume, keepDate: Bool = false) throws {
         var record = volume
         if !keepDate { record.updated = Date() }
-        let data = try PropertyListEncoder().encode(record)
-        saved[record.id.uuidString] = data
-        defaults.set(saved, forKey: Self.key)
-        volumes[record.id] = record
+        try TimelinePackage(timelines: [record]).validate()
+        let previous = volumes[record.id]
+        var next = volumes
+        next[record.id] = record
+        try replace(next)
+        if let previous {
+            undoStack[record.id, default: []].append(previous)
+            if undoStack[record.id, default: []].count > depth { undoStack[record.id]?.removeFirst() }
+            redoStack[record.id] = nil
+        }
     }
 }
 

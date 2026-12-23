@@ -1,0 +1,389 @@
+[
+  {
+    "id": "randall",
+    "aerial": [
+      {
+        "file": "randall-aerial-2011.jpg",
+        "year": 2011,
+        "caption": "Aug 12, 2011 · Empty parking rows surround the X-shaped mall.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5375505,41.4268305,-81.5246215,41.4365515/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=oh_m_4108136_se_17_1_20110812_20111107&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "randall-aerial-2025.jpg",
+        "year": 2025,
+        "caption": "Jun 2, 2025 · Two rectangular roofs replace the mall’s diagonal wings.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5375505,41.4268305,-81.5246215,41.4365515/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=oh_m_4108136_se_17_060_20250602&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "randall-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "Sep 24, 2017 · Cleared ground spreads south of the oval track.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5420996,41.4234102,-81.5200724,41.4399718/480x480.jpg?assets=visual&item=S2B_MSIL2A_20170924T161329_R140_T17TMF_20210202T092538&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "randall-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Oct 4, 2026 · A long warehouse now spans the middle of the site.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5420996,41.4234102,-81.5200724,41.4399718/480x480.jpg?assets=visual&item=S2A_MSIL2A_20261004T161701_R140_T17TMF_20261004T224957&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "northland",
+    "aerial": [
+      {
+        "file": "northland-aerial-2012.jpg",
+        "year": 2012,
+        "caption": "Jun 29, 2012 · Parking bays fan out from the dark central roof.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.211479,42.4461265,-83.197855,42.4562075/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208339_nw_17_1_20120629_20120821&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "northland-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Oct 2, 2024 · New foundations break up the mall’s southern parking lots.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.211479,42.4461265,-83.197855,42.4562075/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208339_nw_17_060_20241002&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "northland-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "May 15, 2017 · Look for the diagonal roof between two bright anchor stores.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.2155662,42.4431022,-83.1937678,42.4592318/480x480.jpg?assets=visual&item=S2A_MSIL2A_20170515T162341_R040_T17TLH_20210209T154431&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "northland-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "May 30, 2026 · Separate roofs and open ground interrupt the diagonal.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.2155662,42.4431022,-83.1937678,42.4592318/480x480.jpg?assets=visual&item=S2A_MSIL2A_20260530T162701_R040_T17TLH_20260531T041701&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "metrocenter",
+    "aerial": [
+      {
+        "file": "metrocenter-aerial-2010.jpg",
+        "year": 2010,
+        "caption": "Jun 8, 2010 · An unbroken concourse joins the north and south anchors.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1250381,33.5718767,-112.1175619,33.5781233/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=az_m_3311232_nw_12_1_20100608&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "metrocenter-aerial-2025.jpg",
+        "year": 2025,
+        "caption": "Jun 7, 2025 · Bare earth separates the buildings that still stand.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1250381,33.5718767,-112.1175619,33.5781233/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=az_m_3311232_NW_12_060_20250607&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "metrocenter-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "Oct 5, 2017 · An oval road loops around the bright mall roof.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.13098,33.5670792,-112.11202,33.5829208/480x480.jpg?assets=visual&item=S2A_MSIL2A_20171005T181221_R084_T12SUC_20210202T141634&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "metrocenter-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "May 26, 2026 · The oval survives, framing a gap in the shopping complex.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.13098,33.5670792,-112.11202,33.5829208/480x480.jpg?assets=visual&item=S2B_MSIL2A_20260526T180909_R084_T12SUC_20260526T215406&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "packard",
+    "aerial": [
+      {
+        "file": "packard-aerial-2012.jpg",
+        "year": 2012,
+        "caption": "Jun 29, 2012 · Parallel factory wings follow the diagonal street grid.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0351853,42.3749812,-83.0226703,42.3842522/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208340_se_17_1_20120629_20120821&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "packard-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Oct 2, 2024 · Two clearings trace the outlines of the former workshops.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0351853,42.3749812,-83.0226703,42.3842522/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208340_se_17_060_20241002&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "packard-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "May 15, 2017 · Dark factory roofs stretch southeast across the boulevard.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0403978,42.3711199,-83.0174578,42.3881135/480x480.jpg?assets=visual&item=S2A_MSIL2A_20170515T162341_R040_T17TLG_20210209T154450&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "packard-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "May 30, 2026 · Pale ground marks the two main factory blocks.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0403978,42.3711199,-83.0174578,42.3881135/480x480.jpg?assets=visual&item=S2A_MSIL2A_20260530T162701_R040_T17TLH_20260531T041701&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "michigan",
+    "aerial": [
+      {
+        "file": "michigan-aerial-2012.jpg",
+        "year": 2012,
+        "caption": "Jun 29, 2012 · The theater roof sits between downtown parking lots.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0559498,42.3328098,-83.0508502,42.3365902/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208348_ne_17_1_20120629_20120821&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "michigan-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Oct 2, 2024 · New buildings flank the block to the west and east.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0559498,42.3328098,-83.0508502,42.3365902/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208348_ne_17_060_20241002&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "michigan-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "May 15, 2017 · Look north of the theater for an arena under construction.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0719161,42.3209736,-83.0348839,42.3484264/500x500.jpg?assets=visual&item=S2A_MSIL2A_20170515T162341_R040_T17TLG_20210209T154450&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "michigan-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Jun 7, 2026 · The completed arena and nearby blocks fill out the district.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0719161,42.3209736,-83.0348839,42.3484264/500x500.jpg?assets=visual&item=S2C_MSIL2A_20260607T161831_R040_T17TLG_20260607T213006&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "kings",
+    "aerial": [
+      {
+        "file": "kings-aerial-2011.jpg",
+        "year": 2011,
+        "caption": "Jul 5, 2011 · A dark auditorium roof borders a large parking lot.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9596594,40.6443308,-73.9551406,40.6477692/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=ny_m_4007317_sw_18_1_20110705_20111114&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "kings-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Jul 2, 2024 · The pale roof preserves the auditorium’s fan shape.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9596594,40.6443308,-73.9551406,40.6477692/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=ny_m_4007317_sw_18_060_20240702&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "kings-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "Sep 28, 2017 · Flatbush Avenue leads southeast from Prospect Park.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9755396,40.6320736,-73.9394604,40.6595264/500x500.jpg?assets=visual&item=S2B_MSIL2A_20170928T155019_R054_T18TWL_20210202T112222&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "kings-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Oct 6, 2026 · The theater roof remains visible beside the changed parking lot.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9755396,40.6320736,-73.9394604,40.6595264/500x500.jpg?assets=visual&item=S2C_MSIL2A_20261006T155131_R054_T18TWL_20261006T185302&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "domino",
+    "aerial": [
+      {
+        "file": "domino-aerial-2011.jpg",
+        "year": 2011,
+        "caption": "Jul 5, 2011 · Industrial roofs form a narrow strip along the East River.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9714314,40.7114517,-73.9635686,40.7174283/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=ny_m_4007317_nw_18_1_20110705_20111114&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "domino-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Sep 13, 2024 · A linear park wraps the river side of the refinery.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9714314,40.7114517,-73.9635686,40.7174283/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=ny_m_4007317_nw_18_060_20240913&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "domino-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "Sep 28, 2017 · Open ground lines the shore north of Williamsburg Bridge.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9808216,40.704314,-73.9541784,40.724566/500x500.jpg?assets=visual&item=S2B_MSIL2A_20170928T155019_R054_T18TWL_20210202T112222&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "domino-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Oct 6, 2026 · New towers cast shadows onto the East River.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9808216,40.704314,-73.9541784,40.724566/500x500.jpg?assets=visual&item=S2C_MSIL2A_20261006T155131_R054_T18TWL_20261006T185302&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "central",
+    "aerial": [
+      {
+        "file": "central-aerial-2012.jpg",
+        "year": 2012,
+        "caption": "Jun 29, 2012 · Long platforms run parallel to the tracks behind the station.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0813121,42.3261475,-83.0741491,42.3314581/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208348_nw_17_1_20120629_20120821&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "central-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Oct 2, 2024 · Curving paths cross the park in front of the restored station.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0813121,42.3261475,-83.0741491,42.3314581/800x800.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=mi_m_4208348_nw_17_060_20241002&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "central-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "May 15, 2017 · The old station borders a dark curve of railway tracks.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0913888,42.3186768,-83.0640724,42.3389288/500x500.jpg?assets=visual&item=S2A_MSIL2A_20170515T162341_R040_T17TLG_20210209T154450&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "central-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Jun 7, 2026 · A bright roof and park paths stand out beside the tracks.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-83.0913888,42.3186768,-83.0640724,42.3389288/500x500.jpg?assets=visual&item=S2C_MSIL2A_20260607T161831_R040_T17TLG_20260607T213006&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  },
+  {
+    "id": "astrodome",
+    "aerial": [
+      {
+        "file": "astrodome-aerial-2012.jpg",
+        "year": 2012,
+        "caption": "Jun 1, 2012 · A ring of trees frames the Astrodome beside the newer stadium.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.412145,29.6811971,-95.403415,29.6888029/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=tx_m_2909521_se_15_1_20120601&collection=naip&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "astrodome-aerial-2024.jpg",
+        "year": 2024,
+        "caption": "Oct 13, 2024 · Open grass replaces much of the tree cover around the dome.",
+        "author": "USDA · National Agriculture Imagery Program",
+        "license": "Public domain",
+        "licenseURL": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a340bf820c39",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.412145,29.6811971,-95.403415,29.6888029/1280x1280.jpg?assets=image&asset_bidx=image%7C1%2C2%2C3&item=tx_m_2909521_se_15_060_20241013&collection=naip&resampling=bilinear&reproject=bilinear"
+      }
+    ],
+    "photos": [
+      {
+        "file": "astrodome-orbit-2017.jpg",
+        "year": 2017,
+        "caption": "Sep 11, 2017 · The circular roof sits just east of the larger stadium.",
+        "author": "Contains modified Copernicus Sentinel data 2017",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.4194027,29.674874,-95.3961573,29.695126/500x500.jpg?assets=visual&item=S2A_MSIL2A_20170911T164851_R026_T15RTN_20210202T001130&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      },
+      {
+        "file": "astrodome-orbit-2026.jpg",
+        "year": 2026,
+        "caption": "Oct 9, 2026 · The dome keeps its footprint as nearby parking lots change.",
+        "author": "Contains modified Copernicus Sentinel data 2026",
+        "license": "Copernicus Sentinel-2 · 10 m",
+        "licenseURL": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.4194027,29.674874,-95.3961573,29.695126/500x500.jpg?assets=visual&item=S2B_MSIL2A_20261009T165209_R026_T15RTN_20261009T221835&collection=sentinel-2-l2a&resampling=bilinear&reproject=bilinear"
+      }
+    ]
+  }
+]

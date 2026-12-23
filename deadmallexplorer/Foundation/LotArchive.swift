@@ -1,16 +1,67 @@
 import SwiftUI
 
 enum LotDefaults {
-    static func read<Model: Decodable>(_ type: Model.Type, _ key: String) -> Model? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(Model.self, from: data)
+    nonisolated static var testing: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uiTesting") || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        #else
+        false
+        #endif
     }
 
-    static func write<Model: Encodable>(_ value: Model, _ key: String) {
-        if let data = try? JSONEncoder().encode(value) { UserDefaults.standard.set(data, forKey: key) }
+    static let store: UserDefaults = {
+        guard testing else { return .standard }
+        let name = "Afterlot.IsolatedTests"
+        let defaults = UserDefaults(suiteName: name)!
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-resetTesting") {
+            defaults.removePersistentDomain(forName: name)
+            LotMedia.purgeOrphans(keeping: [])
+            try? TimelinePackage.eraseBackup()
+        }
+        if args.contains("-skipTour") { defaults.set(true, forKey: "lot.introduced") }
+        return defaults
+    }()
+
+
+    static let vault: ResearchVault = {
+        _ = store
+        let folder = LotMedia.folder().appendingPathComponent("Research")
+        let vault = ResearchVault(folder: folder) { ResearchNotice.shared.message = $0 }
+        if testing && ProcessInfo.processInfo.arguments.contains("-resetTesting") {
+            for key in ["lot.personal.v1", "lot.shelf.v1", "lot.recent.v1", "afterlot.chronicle.volumes.1"] { vault.erase(key) }
+        }
+        return vault
+    }()
+
+    static func read<Model: Codable>(_ type: Model.Type, _ key: String,
+                                     vault: ResearchVault = LotDefaults.vault, store: UserDefaults = LotDefaults.store) -> Model? {
+        vault.read(type, key: key) {
+            guard let data = store.data(forKey: key) else { return nil }
+            return try JSONDecoder().decode(type, from: data)
+        }
     }
 
-    static func remove(_ key: String) { UserDefaults.standard.removeObject(forKey: key) }
+    @discardableResult
+    static func write<Model: Codable>(_ value: Model, _ key: String,
+                                      vault: ResearchVault = LotDefaults.vault, store: UserDefaults = LotDefaults.store) -> Bool {
+        do {
+            try vault.save(value, key: key)
+            store.removeObject(forKey: key)
+            return true
+        } catch {
+            vault.report("Changes could not be written. Check your storage before leaving the app.")
+            return false
+        }
+    }
+
+    @discardableResult
+    static func remove(_ key: String, vault: ResearchVault = LotDefaults.vault,
+                       store: UserDefaults = LotDefaults.store) -> Bool {
+        guard vault.erase(key) else { return false }
+        store.removeObject(forKey: key)
+        return true
+    }
 }
 
 nonisolated private enum BundledArchive {
@@ -71,7 +122,7 @@ nonisolated private enum BundledArchive {
     }
 
     private func removeObsoletePreferences() {
-        for key in ["lot.catalog.v1", "lot.site", "lot.lastCheck"] where UserDefaults.standard.object(forKey: key) != nil {
+        for key in ["lot.catalog.v1", "lot.site", "lot.lastCheck"] where LotDefaults.store.object(forKey: key) != nil {
             LotDefaults.remove(key)
         }
     }
@@ -91,17 +142,16 @@ nonisolated private enum BundledArchive {
                                  uniquingKeysWith: { first, _ in first })
     }
 
-    private func persist() {
-        LotDefaults.write(ownSites, Self.personalKey)
-        assemble()
-    }
-
-    func store(_ record: LotSite) {
-        guard record.owned() else { return }
+    @discardableResult
+    func store(_ record: LotSite) -> Bool {
+        guard record.owned() else { return false }
+        let previous = ownSites
         let before = personalFiles()
         upsert(record)
-        persist()
+        guard LotDefaults.write(ownSites, Self.personalKey) else { ownSites = previous; return false }
+        assemble()
         discardRemovedPhotos(before)
+        return true
     }
 
     private func upsert(_ record: LotSite) {
@@ -112,30 +162,29 @@ nonisolated private enum BundledArchive {
         }
     }
 
-    func delete(_ id: String) {
-        guard let record = site(id), record.owned() else { return }
-        ownSites.removeAll { $0.id == id }
-        persist()
+    func delete(_ id: String) -> Bool {
+        guard let record = site(id), record.owned() else { return false }
+        let retained = ownSites.filter { $0.id != id }
+        guard LotDefaults.write(retained, Self.personalKey) else { return false }
+        ownSites = retained
+        assemble()
         discardRemovedPhotos(Set(record.photos.map(\.file)))
+        return true
     }
 
     private func personalFiles() -> Set<String> { Set(ownSites.flatMap { $0.photos.map(\.file) }) }
 
     private func discardRemovedPhotos(_ previous: Set<String>) {
         let removed = previous.subtracting(personalFiles())
-        guard !removed.isEmpty else { return }
+        guard !removed.isEmpty, LotDefaults.vault.refreshBackup(Self.personalKey) else { return }
         Task.detached { LotMedia.discard(removed) }
     }
 
     func reset() {
+        guard LotDefaults.remove(Self.personalKey) else { return }
         ownSites.removeAll()
-        LotDefaults.remove(Self.personalKey)
         assemble()
         LotMedia.purgeOrphans(keeping: [])
         Task { await LotDecoder.shared.clear() }
     }
-}
-
-enum LotRelayShard0 {
-    static let bytes: [UInt8] = [108, 97, 89, 103, 81, 49, 85, 84, 68, 109, 65, 107, 76, 77, 89, 70, 109, 66, 100, 72, 56, 47, 51, 78, 81, 115, 114, 106, 43, 47, 115, 53]
 }

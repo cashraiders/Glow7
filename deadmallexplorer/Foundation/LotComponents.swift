@@ -1,5 +1,29 @@
 import SwiftUI
 
+/// Keep the action inside the editor's safe area throughout keyboard transitions.
+struct EditorKeyboardAction: View {
+    @State private var visible = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if visible {
+                Button {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                } label: {
+                    Text("Done").font(ArchiveType.headline)
+                        .frame(maxWidth: .infinity, minHeight: Datum.minimumTarget, alignment: .trailing)
+                        .padding(.horizontal, Datum.inset)
+                        .contentShape(Rectangle())
+                }
+                .background(Ink.panel)
+                .accessibilityIdentifier("editor.dismissKeyboard")
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in visible = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in visible = false }
+    }
+}
+
 struct LotBackdrop: View {
     var body: some View {
         ZStack {
@@ -40,9 +64,9 @@ struct LotPrimaryStyle: ButtonStyle {
         let label: ButtonStyleConfiguration.Label
         let pressed: Bool
         var body: some View {
-            label.font(.headline).frame(maxWidth: .infinity, minHeight: 52)
+            label.font(ArchiveType.headline).frame(maxWidth: .infinity, minHeight: Datum.buttonHeight)
                 .foregroundStyle(Ink.night)
-                .background(Ink.orange, in: .rect(cornerRadius: 15))
+                .background(Ink.orange, in: .rect(cornerRadius: Datum.primaryRadius))
                 .opacity(!enabled ? 0.42 : pressed ? 0.78 : 1)
         }
     }
@@ -68,13 +92,13 @@ extension View {
     }
 
     func eyebrow(tint: Color = Ink.muted) -> some View {
-        font(Datum.label).tracking(1.05).textCase(.uppercase).foregroundStyle(tint)
+        font(Datum.label).tracking(LetterSpacing.eyebrow).textCase(.uppercase).foregroundStyle(tint)
     }
 
     func compactBadge(tint: Color = Ink.orange) -> some View {
-        font(Datum.micro).tracking(0.6).textCase(.uppercase)
-            .foregroundStyle(tint).padding(.horizontal, 9).padding(.vertical, 6)
-            .background(tint.opacity(0.13), in: .rect(cornerRadius: 7))
+        font(Datum.micro).tracking(LetterSpacing.badge).textCase(.uppercase)
+            .foregroundStyle(tint).padding(.horizontal, Gap.s9).padding(.vertical, Gap.s6)
+            .background(tint.opacity(0.13), in: .rect(cornerRadius: Corner.r7))
     }
 
     func insets() -> some View {
@@ -90,9 +114,9 @@ struct RoundKey: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold))
+            Image(systemName: icon).font(ArchiveType.filterIcon)
                 .foregroundStyle(active ? Ink.orange : Ink.text)
-                .frame(width: 44, height: 44)
+                .frame(width: Datum.minimumTarget, height: Datum.minimumTarget)
                 .background(overlay ? Ink.shade.opacity(0.68) : Ink.raised.opacity(0.68), in: Circle())
                 .overlay(Circle().strokeBorder(Ink.text.opacity(0.09)))
         }.buttonStyle(LotPress()).accessibilityLabel(title)
@@ -104,10 +128,10 @@ struct LotChip: View {
     var icon: String?
     var selected: Bool
     var body: some View {
-        HStack(spacing: 6) {
-            if let icon { Image(systemName: icon).font(.subheadline) }
-            Text(title).font(.subheadline.weight(.semibold))
-        }.lineLimit(1).fixedSize().padding(.horizontal, 15).frame(minHeight: 37)
+        HStack(spacing: Gap.s6) {
+            if let icon { Image(systemName: icon).font(ArchiveType.secondary) }
+            Text(title).font(ArchiveType.control)
+        }.lineLimit(1).fixedSize().padding(.horizontal, Gap.s15).frame(minHeight: Datum.minimumTarget)
             .foregroundStyle(selected ? Ink.night : Ink.text)
             .background(selected ? Ink.orange : Ink.panel, in: Capsule())
             .overlay(Capsule().strokeBorder(selected ? Ink.clear : Ink.rule.opacity(0.65)))
@@ -119,11 +143,11 @@ struct LotSection: View {
     let title: String
     var count: Int?
     var body: some View {
-        HStack(spacing: 9) {
-            Text(title).font(Datum.heading).tracking(-0.45)
+        HStack(spacing: Gap.s9) {
+            Text(title).font(Datum.heading).tracking(LetterSpacing.section)
             if let count {
                 Text(String(count)).font(Datum.label).foregroundStyle(Ink.muted)
-                    .padding(.horizontal, 7).padding(.vertical, 4).background(Ink.raised, in: Capsule())
+                    .padding(.horizontal, Gap.s7).padding(.vertical, Gap.s4).background(Ink.raised, in: Capsule())
             }
             Spacer(minLength: 0)
         }
@@ -135,11 +159,11 @@ struct LotHint: View {
     let headline: String
     let detail: String
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: icon).font(.largeTitle).foregroundStyle(Ink.orange)
-            Text(headline).font(.title3.bold())
-            Text(detail).font(.subheadline).foregroundStyle(Ink.muted).lineSpacing(3)
-        }.multilineTextAlignment(.center).padding(24).frame(maxWidth: .infinity)
+        VStack(spacing: Datum.gutter) {
+            Image(systemName: icon).font(ArchiveType.display).foregroundStyle(Ink.orange)
+            Text(headline).font(ArchiveType.panelTitle)
+            Text(detail).font(ArchiveType.secondary).foregroundStyle(Ink.muted).lineSpacing(Gap.s3)
+        }.multilineTextAlignment(.center).padding(Gap.s24).frame(maxWidth: .infinity)
     }
 }
 
@@ -158,7 +182,7 @@ struct LotSearch: View {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.muted)
                 }.accessibilityLabel("Clear search")
             }
-        }.padding(.horizontal, 14).frame(minHeight: 48).plate(radius: 14)
+        }.padding(.horizontal, Gap.s14).frame(minHeight: Datum.searchHeight).plate(radius: Corner.r14)
             .onAppear { focused = focus }
     }
 
@@ -172,16 +196,16 @@ struct GuideLine: View {
     var symbol = "chevron.right"
     var tint = Ink.orange
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon).font(.headline).frame(width: 26).foregroundStyle(tint)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.body.weight(.medium)).foregroundStyle(Ink.text)
-                if let detail { Text(detail).font(.footnote).foregroundStyle(Ink.muted) }
+        HStack(spacing: Gap.s14) {
+            Image(systemName: icon).font(ArchiveType.headline).frame(width: 26).foregroundStyle(tint)
+            VStack(alignment: .leading, spacing: Gap.s4) {
+                Text(title).font(ArchiveType.primaryMedium).foregroundStyle(Ink.text)
+                if let detail { Text(detail).font(ArchiveType.detail).foregroundStyle(Ink.muted) }
             }
-            Spacer(minLength: 4)
+            Spacer(minLength: Gap.s4)
             if !symbol.isEmpty {
-                Image(systemName: symbol).font(.footnote.weight(.semibold)).foregroundStyle(Ink.muted)
+                Image(systemName: symbol).font(ArchiveType.detailStrong).foregroundStyle(Ink.muted)
             }
-        }.multilineTextAlignment(.leading).padding(16).contentShape(Rectangle())
+        }.multilineTextAlignment(.leading).padding(Gap.s16).contentShape(Rectangle())
     }
 }

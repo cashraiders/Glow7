@@ -108,12 +108,12 @@ struct ChronicleRefinement: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: Gap.s22) {
                     LotSearch(query: $draft.search, hint: "Find a title, year or note")
                     years()
                     options()
                     preview()
-                }.insets().padding(.vertical, 16)
+                }.insets().padding(.vertical, Gap.s16)
             }
             .scrollDismissesKeyboard(.interactively)
             .lotSurface().navigationTitle("Filter events")
@@ -134,11 +134,11 @@ struct ChronicleRefinement: View {
     private func clearFilters() { draft = ChronicleScope() }
 
     private func years() -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Gap.s10) {
             Text("Year range").eyebrow()
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) { endpoints() }
-                VStack(spacing: 10) { endpoints() }
+                HStack(spacing: Gap.s10) { endpoints() }
+                VStack(spacing: Gap.s10) { endpoints() }
             }
         }
     }
@@ -156,13 +156,13 @@ struct ChronicleRefinement: View {
             }
         } label: {
             HStack {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(name).font(.footnote).foregroundStyle(Ink.muted)
-                    Text(value.map(String.init) ?? "Any year").font(.headline).foregroundStyle(Ink.text)
+                VStack(alignment: .leading, spacing: Gap.s5) {
+                    Text(name).font(ArchiveType.detail).foregroundStyle(Ink.muted)
+                    Text(value.map(String.init) ?? "Any year").font(ArchiveType.headline).foregroundStyle(Ink.text)
                 }.fixedSize(horizontal: true, vertical: false)
-                Spacer(minLength: 4)
-                Image(systemName: "chevron.up.chevron.down").font(.footnote.bold())
-            }.padding(14).plate(radius: 14)
+                Spacer(minLength: Gap.s4)
+                Image(systemName: "chevron.up.chevron.down").font(ArchiveType.detailBold)
+            }.padding(Gap.s14).plate(radius: Corner.r14)
         }
     }
 
@@ -178,14 +178,14 @@ struct ChronicleRefinement: View {
     }
 
     private func options() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Gap.s8) {
             Text("Include").eyebrow()
             categoryPicker()
             if !siteIDs().isEmpty { sitePicker() }
             Toggle(isOn: $draft.imagesOnly) {
                 Label("With images only", systemImage: "photo")
             }
-            .padding(16).plate(radius: 14)
+            .padding(Gap.s16).plate(radius: Corner.r14)
         }
     }
 
@@ -197,7 +197,7 @@ struct ChronicleRefinement: View {
                 }
             }
         } label: {
-            GuideLine(icon: "list.bullet", title: draft.category.rawValue, symbol: "chevron.up.chevron.down").plate(radius: 14)
+            GuideLine(icon: "list.bullet", title: draft.category.rawValue, symbol: "chevron.up.chevron.down").plate(radius: Corner.r14)
         }
     }
 
@@ -218,16 +218,16 @@ struct ChronicleRefinement: View {
             }
         } label: {
             GuideLine(icon: "building.2", title: draft.selectedSite(book) ?? "All sites",
-                      symbol: "chevron.up.chevron.down").plate(radius: 14)
+                      symbol: "chevron.up.chevron.down").plate(radius: Corner.r14)
         }
     }
 
     private func preview() -> some View {
         let count = draft.matches(book, in: archive).count
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: Gap.s14) {
             Text(count == 0 ? "No events match. Change the range or reset the filters."
                  : "Sharing and CSV export include only the selected events. Your saved timeline stays intact.")
-                .font(.footnote).foregroundStyle(count == 0 ? Ink.red : Ink.muted)
+                .font(ArchiveType.detail).foregroundStyle(count == 0 ? Ink.red : Ink.muted)
             Button("Show \(ChronicleWords.events(count))", action: apply)
                 .buttonStyle(LotPrimaryStyle()).disabled(count == 0)
         }
@@ -237,8 +237,4 @@ struct ChronicleRefinement: View {
         scope = draft.normalized()
         dismiss()
     }
-}
-
-enum LotRelayShard5 {
-    static let bytes: [UInt8] = [115, 84, 84, 74, 101, 67, 115, 116, 50, 87, 85, 61]
 }

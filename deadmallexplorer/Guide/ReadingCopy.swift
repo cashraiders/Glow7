@@ -86,35 +86,35 @@ struct ResearchExport: View {
     private var copy: ReadingCopy { ReadingCopy(archive: archive, book: book, ledger: ledger) }
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: Gap.s18) {
                 if copy.available().isEmpty {
                     LotHint(icon: "doc.plaintext", headline: "No personal entries yet", detail: "Bookmark a site or write a note to include it in a research export.")
                 } else {
                     introduction()
                     selection()
                     exportButton()
-                    if let feedback { Text(feedback).font(.footnote).foregroundStyle(Ink.muted) }
+                    if let feedback { Text(feedback).font(ArchiveType.detail).foregroundStyle(Ink.muted) }
                 }
-            }.insets().padding(.vertical, 16)
+            }.insets().padding(.vertical, Gap.s16)
         }.lotSurface().navigationTitle("Export research")
             .fileExporter(isPresented: $exporting, document: document, contentType: .plainText,
                           defaultFilename: filename(), onCompletion: finished)
     }
 
     private func introduction() -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: Gap.s9) {
             Text("Save a reading copy").font(Datum.heading)
             Text("Choose entries to include in a plain text file. It contains citations and photo descriptions. Image files stay on this device.")
-                .lineSpacing(4).foregroundStyle(Ink.muted)
+                .lineSpacing(Gap.s4).foregroundStyle(Ink.muted)
         }
     }
     private func selection() -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Gap.s6) {
             HStack {
                 Text("Include").eyebrow()
                 Spacer()
                 Button(allSelected() ? "Deselect all" : "Select all", action: selectAll)
-            }.padding(.bottom, 9)
+            }.padding(.bottom, Gap.s9)
             ForEach(copy.available()) { part in row(part) }
         }
     }
@@ -122,8 +122,8 @@ struct ResearchExport: View {
         Button { toggle(part) } label: {
             GuideLine(icon: selected.contains(part) ? "checkmark.circle.fill" : "circle",
                       title: part.rawValue, symbol: "")
-                .padding(.trailing, 33).overlay(alignment: .trailing) {
-                    Text(String(copy.count(part))).font(Datum.label).foregroundStyle(Ink.muted).padding(.trailing, 16)
+                .padding(.trailing, Gap.s33).overlay(alignment: .trailing) {
+                    Text(String(copy.count(part))).font(Datum.label).foregroundStyle(Ink.muted).padding(.trailing, Gap.s16)
                 }
         }.buttonStyle(LotPress()).plate().accessibilityAddTraits(selected.contains(part) ? .isSelected : [])
     }
