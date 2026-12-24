@@ -1,12 +1,13 @@
 import SwiftUI
 
 enum LotTab: String, Hashable, CaseIterable {
-    case explore = "Explore", saved = "Library", timelines = "Timelines", settings = "Settings"
+    case explore = "Explore", saved = "Library", timelines = "Timelines", tools = "Tools", settings = "Settings"
     func symbol() -> String {
         switch self {
         case .explore: "square.grid.2x2"
         case .saved: "bookmark"
         case .timelines: "point.3.connected.trianglepath.dotted"
+        case .tools: "scope"
         case .settings: "gearshape"
         }
     }
@@ -21,6 +22,8 @@ enum LotRoute: Hashable {
     case index(String)
     case notes(String)
     case collection(UUID)
+    case research(ResearchTool)
+    case census(CensusDrill)
     case preferences(GuidePage)
 }
 
@@ -56,6 +59,7 @@ enum LotSheet: Identifiable {
     var explore = NavigationPath()
     var library = NavigationPath()
     var timelines = NavigationPath()
+    var tools = NavigationPath()
     var settings = NavigationPath()
     var sheet: LotSheet?
     var viewer: LightRequest?
@@ -67,6 +71,7 @@ enum LotSheet: Identifiable {
         case .explore: explore.append(route)
         case .saved: library.append(route)
         case .timelines: timelines.append(route)
+        case .tools: tools.append(route)
         case .settings: settings.append(route)
         }
     }
@@ -107,6 +112,7 @@ enum LotSheet: Identifiable {
         explore = NavigationPath()
         library = NavigationPath()
         timelines = NavigationPath()
+        tools = NavigationPath()
         libraryPage = .bookmarks
     }
 }

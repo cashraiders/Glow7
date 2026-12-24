@@ -39,7 +39,7 @@ struct LocalRecords: View {
         Button("Erase", role: .destructive, action: wipe)
     }
     private func eraseMessage() -> some View {
-        Text("This permanently removes local sites and photos, the device backup, timelines, notes, collections, bookmarks and history. The built-in archive stays available.")
+        Text("This removes local sites and photos, the device backup, timelines, notes, collections, bookmarks, saved searches, study progress and history. The built-in archive stays available.")
     }
     private func counts() -> some View {
         VStack(spacing: 0) {

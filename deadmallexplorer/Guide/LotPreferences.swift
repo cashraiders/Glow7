@@ -200,7 +200,7 @@ struct LotPrivacy: View {
             VStack(alignment: .leading, spacing: Gap.s22) {
                 paragraph("Your research stays local", "Afterlot works without an account. Notes, bookmarks, site records and timelines live on this device. Selected photos are copied into private app storage.")
                 paragraph("You choose what leaves", "The built-in archive works offline. You choose what to export. When a research server is configured, the desk checks for public updates and can send public site codes to compare route distances. The host can see network details such as IP addresses.")
-                paragraph("External services", "Websites you open and Apple’s system rating service have their own privacy policies.")
+                paragraph("External services", "The atlas can request map tiles from Apple Maps for the area in view. Choose the offline diagram to avoid map requests. Websites you open and Apple’s system rating service have their own privacy policies.")
                 paragraph("Removal", "Manage individual records in Library and Timelines, or choose Settings → On-device data → Erase personal data. External copies you shared are unaffected.")
             }.insets().padding(.vertical, Gap.s18)
         }.lotSurface().navigationTitle("Data policy")
@@ -213,6 +213,8 @@ struct FieldManual: View {
             VStack(alignment: .leading, spacing: Gap.s21) {
                 paragraph("Explore the plant", "Choose Inspect model in Explore. Drag to turn the plant, pinch to zoom, or use the section menu. Compare the bridge before and after 2019, then choose dates to save a timeline.")
                 paragraph("Research a year", "In Explore, tap the clock above the site list. Move the year slider to study the original operating periods and significant events.")
+                paragraph("Search your research", "Open Tools to search site records, images, notes and timelines together. Use quotation marks for a phrase or a minus sign to leave a word out. Save a search to run it again as your library grows.")
+                paragraph("Study the archive", "In Tools, browse the atlas, compare two sites, check image credits or explore the archive statistics. Choose Study cards to test what you remember and revisit missed questions.")
                 paragraph("Compare a pair", "Choose a site and tap Compare. Aerial views show a detailed footprint. Satellite views cover more of the neighborhood. Street images may use different viewpoints. Tap either date below the image to switch photographs.")
                 paragraph("Inspect the plans", "Scroll to Plans & footprint. Tap numbered zones to see what the outline follows. Michigan Central Station and Packard also have historical floor plans. Pinch or double-tap to zoom in the image viewer.")
                 paragraph("Keep a collection", "Hold a site card, choose Add to collection, then select or create a collection. The bookmark saves a site separately. Open a photo to bookmark just that frame.")

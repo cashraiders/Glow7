@@ -20,7 +20,7 @@ final class MarqueeStoreScoreBroker {
     }
 
     func marqueeRequestInAppReviewAfterEligibilityDelay() {
-        guard MarqueeRemoteManifest.shared.reviewEnabled else { return }
+        guard !LotDefaults.testing, MarqueeRemoteManifest.shared.reviewEnabled else { return }
         let daysSinceLastRequest = Date().timeIntervalSince1970 - lastRatingRequest
         let meets = appLaunchCount >= minLaunchesBeforeRating &&
             (daysSinceLastRequest / 86400) >= minDaysBetweenRequests &&

@@ -6,6 +6,7 @@ public class MarqueeAppLifecycleAnchor: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        guard !LotDefaults.testing else { return true }
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { _, _ in }
         MarqueeStoreScoreBroker.shared.marqueeIncrementInAppReviewAppLaunchCount()

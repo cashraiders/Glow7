@@ -34,6 +34,9 @@ private struct ShelfState: Codable {
     var notes: [LotMemo] = []
     var folders: [LotFolder] = []
     var frames: [String] = []
+    // Optional fields keep pre-tools shelves readable.
+    var practice: PracticeProgress?
+    var searches: [SavedResearchQuery]?
 }
 
 @Observable final class LotNotebook {
@@ -50,6 +53,8 @@ private struct ShelfState: Codable {
     var folders: [LotFolder] { shelf.folders }
     var saved: [String] { shelf.saved }
     var frames: [String] { shelf.frames }
+    var practice: PracticeProgress { shelf.practice ?? PracticeProgress() }
+    var searches: [SavedResearchQuery] { shelf.searches ?? [] }
 
     init(vault: ResearchVault = LotDefaults.vault, defaults: UserDefaults = LotDefaults.store) {
         self.vault = vault
@@ -93,6 +98,32 @@ private struct ShelfState: Codable {
     func has(_ id: String) -> Bool { savedIDs.contains(id) }
     func hasFrame(_ file: String) -> Bool { frameIDs.contains(file) }
 
+    @discardableResult
+    func finishPractice(_ round: PracticeRound, at date: Date = Date()) -> Bool {
+        guard round.current() == nil, !round.responses.isEmpty else { return false }
+        var progress = practice
+        progress.record(round, at: date)
+        return edit { $0.practice = progress }
+    }
+
+    func clearPractice() {
+        if edit({ $0.practice = nil }) { vault.refreshBackup(Self.key) }
+    }
+
+    @discardableResult
+    func saveSearch(_ search: SavedResearchQuery) -> Bool {
+        guard !search.name.trimmed().isEmpty, !searches.contains(where: {
+            $0.id != search.id && $0.name.localizedCaseInsensitiveCompare(search.name.trimmed()) == .orderedSame
+        }) else { return false }
+        return edit {
+            $0.searches = [search] + searches.filter { $0.id != search.id }
+        }
+    }
+
+    func removeSearch(_ id: UUID) {
+        if edit({ $0.searches?.removeAll { $0.id == id } }) { vault.refreshBackup(Self.key) }
+    }
+
     func toggle(_ id: String) {
         edit {
             if has(id) { $0.saved.removeAll { $0 == id } }
@@ -105,6 +136,14 @@ private struct ShelfState: Codable {
             if hasFrame(file) { $0.frames.removeAll { $0 == file } }
             else { $0.frames.insert(file, at: 0) }
         }
+    }
+
+    @discardableResult
+    func saveFrames(_ files: [String]) -> Bool {
+        var known = frameIDs
+        let fresh = files.filter { !$0.isEmpty && known.insert($0).inserted }
+        guard !fresh.isEmpty else { return true }
+        return edit { $0.frames.insert(contentsOf: fresh, at: 0) }
     }
 
     func visit(_ id: String) {
@@ -167,6 +206,8 @@ private struct ShelfState: Codable {
         let removed = Set(site.photos.map(\.file))
         if edit({ next in
             next.notes.removeAll { $0.siteID == site.id }
+            next.practice?.removeSite(site.id)
+            next.searches?.removeAll { $0.query.siteID == site.id }
             next.saved.removeAll { $0 == site.id }
             for i in next.folders.indices { next.folders[i].ids.removeAll { $0 == site.id } }
             next.detach(removed)
@@ -192,6 +233,7 @@ private struct ShelfState: Codable {
 
 private extension ShelfState {
     mutating func detach(_ files: Set<String>) {
+        practice?.removePhotos(files)
         frames.removeAll(where: files.contains)
         for i in notes.indices where files.contains(notes[i].photo ?? "") {
             notes[i].photo = nil

@@ -18,7 +18,11 @@ nonisolated struct ChronicleTable: FileDocument {
                 item.photo?.chronicleCredit() ?? "", item.references().joined(separator: "\n")
             ]
         }
-        data = Data((([header] + rows).map(Self.row).joined(separator: "\r\n") + "\r\n").utf8)
+        self.init(rows: [header] + rows)
+    }
+
+    init(rows: [[String]]) {
+        data = Data((rows.map(Self.row).joined(separator: "\r\n") + "\r\n").utf8)
     }
 
     init(configuration: ReadConfiguration) throws {
@@ -32,7 +36,7 @@ nonisolated struct ChronicleTable: FileDocument {
         FileWrapper(regularFileWithContents: data)
     }
 
-    private static func row(_ fields: [String]) -> String {
+    static func row(_ fields: [String]) -> String {
         fields.map(field).joined(separator: ",")
     }
 

@@ -67,6 +67,7 @@ struct LotTabs: View {
             stack(.explore, $navigator.explore) { LotExplore() }
             stack(.saved, $navigator.library) { LotLibrary() }
             stack(.timelines, $navigator.timelines) { ChronicleShelf() }
+            stack(.tools, $navigator.tools) { ResearchHome() }
             stack(.settings, $navigator.settings) { LotPreferences() }
         }
         .sheet(item: $navigator.sheet) { item in
@@ -94,6 +95,8 @@ struct LotTabs: View {
         case .index(let id): withSite(id) { LotSources(site: $0) }
         case .notes(let id): withSite(id) { LotNotes(site: $0) }
         case .collection(let id): LotCollection(id: id)
+        case .research(let tool): tool.screen()
+        case .census(let drill): drill.screen()
         case .preferences(let page): page.screen()
         }
     }

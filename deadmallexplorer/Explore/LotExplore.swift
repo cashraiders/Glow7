@@ -164,6 +164,12 @@ struct SiteActions: View {
         if let layer = site.preferredComparison() {
             Button("Compare images", systemImage: "rectangle.split.2x1") { coordinator.compare(site, layer) }
         }
+        Button("Compare sites", systemImage: "rectangle.split.2x1.fill") {
+            coordinator.go(.research(.comparison(site.id)))
+        }
+        if site.hasCoordinates() {
+            Button("Locate in atlas", systemImage: "map") { coordinator.go(.research(.atlas(site.id))) }
+        }
         if site.owned() { Button("Edit site", systemImage: "pencil", action: edit) }
         ShareLink(item: site.outline()) { Label("Share site history", systemImage: "square.and.arrow.up") }
     }

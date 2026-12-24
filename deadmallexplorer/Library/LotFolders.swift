@@ -65,8 +65,8 @@ struct FolderEditor: View {
     private let fromSite: Bool
     private let symbols = ["folder", "building.2", "film", "bag", "calendar", "map", "bookmark", "clock", "star", "tram"]
 
-    init(folder: LotFolder?, adding: String?) {
-        _draft = State(initialValue: folder ?? LotFolder(id: UUID(), name: "", symbol: "folder", ids: adding.map { [$0] } ?? []))
+    init(folder: LotFolder?, adding: String?, suggestedIDs: [String] = []) {
+        _draft = State(initialValue: folder ?? LotFolder(id: UUID(), name: "", symbol: "folder", ids: adding.map { [$0] } ?? suggestedIDs))
         new = folder == nil
         fromSite = adding != nil
     }
